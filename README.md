@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🌱 AgriAI - Smart Farming Assistant
 
 AgriAI is a comprehensive web-based farming assistant that helps farmers make informed agricultural decisions through data-driven recommendations and expert guidance.
@@ -193,6 +194,4 @@ This project was built using:
 - scikit-learn for machine learning capabilities
 - Comprehensive agricultural research and farmer expertise
 
----
 
-*Empowering farmers with intelligent, data-driven agricultural decisions.*
