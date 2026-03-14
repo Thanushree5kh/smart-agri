@@ -1,0 +1,156 @@
+/* Weather Widget */
+.weather-widget {
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(76, 175, 80, 0.8);
+    border-radius: 20px;
+    padding: 6px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    z-index: 1001;
+    position: relative;
+    overflow: hidden;
+}
+
+.weather-widget:hover {
+    background: rgba(0, 0, 0, 0.5);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+.weather-widget:active {
+    transform: translateY(0);
+}
+
+.weather-widget .weather-icon {
+    font-size: 1.2em;
+    transition: transform 0.3s ease;
+}
+
+.weather-widget:hover .weather-icon {
+    animation: bounce 0.8s ease infinite;
+}
+
+.weather-widget .temperature {
+    font-weight: 600;
+    font-size: 1.1em;
+}
+
+.weather-widget .location {
+    font-size: 0.9em;
+    opacity: 0.9;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+}
+
+/* Loading animation */
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.weather-widget .spinner-border {
+    width: 1rem;
+    height: 1rem;
+    border-width: 2px;
+    animation: spin 0.8s linear infinite;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .weather-widget {
+        font-size: 13px;
+        padding: 5px 10px;
+    }
+    
+    .weather-widget .temperature {
+        font-size: 1em;
+    }
+    
+    .weather-widget .location {
+        display: none;
+    }
+}
+
+.weather-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.weather-info .location {
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 150px;
+    display: inline-block;
+}
+
+.weather-info .temperature {
+    font-weight: 700;
+    font-size: 1.1em;
+}
+
+.weather-info .humidity {
+    font-weight: 500;
+}
+
+/* Animation for refresh icon */
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.fa-spin {
+    animation: spin 1s linear infinite;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .weather-widget {
+        padding: 0.3rem 0.8rem;
+        font-size: 0.8rem;
+    }
+    
+    .weather-info .location {
+        max-width: 100px;
+    }
+    
+    .btn-lg {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* Form weather button styling */
+.btn-weather {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    border: none;
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.btn-weather:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Loading animation */
+@keyframes pulse {
+    0% { opacity: 0.6; }
+    50% { opacity: 1; }
+    100% { opacity: 0.6; }
+}
+
+.weather-loading {
+    animation: pulse 1.5s infinite;
+}

@@ -1,0 +1,487 @@
+{% extends "base.html" %}
+
+{% block title %}Pesticide Information - AgriAI{% endblock %}
+
+{% block content %}
+<div class="container-fluid h-100">
+    <!-- Sidebar Toggle Button -->
+    <div class="sidebar-toggle-container">
+        <button id="sidebarToggle" class="sidebar-toggle-btn">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+
+    <!-- Collapsible Sidebar -->
+    <div id="sidebar" class="sidebar-container">
+        <div class="sidebar-content">
+            <!-- Logo Section -->
+            <div class="sidebar-logo text-center mb-4">
+                <div class="logo-icon-large mb-3">
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <h3 class="sidebar-title">AgriAI</h3>
+                <p class="sidebar-subtitle">Smart Farming Solutions</p>
+            </div>
+
+            <!-- Navigation Menu -->
+            <nav class="sidebar-nav">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="{{ url_for('crop_recommendation') }}" class="nav-link">
+                            <div class="nav-icon">
+                                <i class="fas fa-seedling"></i>
+                            </div>
+                            <div class="nav-text">
+                                <span>Crop Recommendation</span>
+                                <small>Get personalized crop suggestions</small>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ url_for('irrigation_guidance') }}" class="nav-link">
+                            <div class="nav-icon">
+                                <i class="fas fa-tint"></i>
+                            </div>
+                            <div class="nav-text">
+                                <span>Irrigation Guidance</span>
+                                <small>Optimize water usage</small>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ url_for('pesticide_suggestion') }}" class="nav-link">
+                            <div class="nav-icon">
+                                <i class="fas fa-bug"></i>
+                            </div>
+                            <div class="nav-text">
+                                <span>Pest Control</span>
+                                <small>Smart pest management</small>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ url_for('crop_profitability') }}" class="nav-link">
+                            <div class="nav-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="nav-text">
+                                <span>Profitability</span>
+                                <small>Maximize your profits</small>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ url_for('government_schemes') }}" class="nav-link">
+                            <div class="nav-icon">
+                                <i class="fas fa-hand-holding-heart"></i>
+                            </div>
+                            <div class="nav-text">
+                                <span>Government Schemes</span>
+                                <small>Explore farmer benefits</small>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="nav-item active">
+                        <a href="{{ url_for('pesticide_information') }}" class="nav-link">
+                            <div class="nav-icon">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <div class="nav-text">
+                                <span>Pesticide Info</span>
+                                <small>Complete database</small>
+                            </div>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+        </div>
+    </div>
+
+    <!-- Sidebar Overlay -->
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <!-- Main Content Area -->
+    <div class="main-content-area">
+        <!-- Hero Section with Floating Icons -->
+        <div class="hero-section position-relative" style="min-height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden; padding: 2rem;">
+            <!-- Animated Background Elements -->
+            <div class="hero-bg-elements">
+                <div class="floating-shape shape-1"></div>
+                <div class="floating-shape shape-2"></div>
+                <div class="floating-shape shape-3"></div>
+                <div class="floating-shape shape-4"></div>
+                <div class="floating-shape shape-5"></div>
+            </div>
+
+            <!-- Floating Icons -->
+            <div class="floating-icons">
+                <div class="icon-float" style="top: 20%; left: 20%; animation-delay: 0s;">
+                    <i class="fas fa-database" style="font-size: 2rem; color: rgba(255,255,255,0.7);"></i>
+                </div>
+                <div class="icon-float" style="top: 60%; left: 60%; animation-delay: 1s;">
+                    <i class="fas fa-search" style="font-size: 2rem; color: rgba(255,255,255,0.7);"></i>
+                </div>
+                <div class="icon-float" style="top: 10%; left: 70%; animation-delay: 2s;">
+                    <i class="fas fa-flask" style="font-size: 2rem; color: rgba(255,255,255,0.7);"></i>
+                </div>
+                <div class="icon-float" style="top: 70%; left: 10%; animation-delay: 3s;">
+                    <i class="fas fa-info-circle" style="font-size: 2rem; color: rgba(255,255,255,0.7);"></i>
+                </div>
+                <div class="icon-float" style="top: 40%; left: 80%; animation-delay: 4s;">
+                    <i class="fas fa-book" style="font-size: 2rem; color: rgba(255,255,255,0.7);"></i>
+                </div>
+            </div>
+
+            <div class="container position-relative z-index-2">
+                <div class="row align-items-center">
+                    <div class="col-lg-8 mx-auto">
+                        <div class="hero-content text-center text-white">
+                            <h1 class="hero-title mb-4" style="font-size: 3.5rem; font-weight: 800; line-height: 1.2; background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.7) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                                📚 Pesticide Information
+                            </h1>
+                            <p class="hero-description mb-4" style="font-size: 1.3rem; line-height: 1.6; color: rgba(255,255,255,0.9); max-width: 600px; margin: 0 auto;">
+                                Access comprehensive pesticide database with detailed information, prices, and shopping links for all your farming needs.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row justify-content-center mt-5">
+                    <div class="col-lg-10">
+                        <div class="card shadow-lg">
+                            <div class="card-body">
+                                <!-- Search Form -->
+                                <form method="POST" action="{{ url_for('pesticide_information') }}" class="mb-4">
+                                    <div class="row">
+                                        <div class="col-md-8">
+                                            <div class="mb-3">
+                                                <label for="pesticide_name" class="form-label">Search Pesticide</label>
+                                                <input type="text"
+                                                       class="form-control"
+                                                       id="pesticide_name"
+                                                       name="pesticide_name"
+                                                       placeholder="Type pesticide name (e.g., Chlorpyrifos, Neem oil, Dimethoate)"
+                                                       value="{{ search_query or '' }}"
+                                                       list="pesticideList"
+                                                       autocomplete="off"
+                                                       required>
+                                                <datalist id="pesticideList">
+                                                    {% for pesticide in pesticides %}
+                                                    <option value="{{ pesticide }}">
+                                                    {% endfor %}
+                                                </datalist>
+                                                <div class="form-text">Type or select from the list of available pesticides</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="mb-3 d-flex align-items-end h-100">
+                                                <button type="submit" class="btn btn-success w-100">
+                                                    <i class="fas fa-search"></i> Search Pesticide
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+
+                                <!-- Error Message -->
+                                {% if error %}
+                                <div class="alert alert-danger" role="alert">
+                                    <i class="fas fa-exclamation-triangle"></i> {{ error }}
+                                </div>
+                                {% endif %}
+
+                                <!-- Search Results -->
+                                {% if results %}
+                                <div class="mt-4">
+                                    <h4 class="mb-3" style="color: white;">Search Results for "{{ search_query }}"</h4>
+
+                                    {% for pesticide in results %}
+                                    <div style="margin: 0 !important; width: 100% !important; max-width: 100% !important;">
+                                        <div class="table-responsive" style="width: 100% !important; max-width: 100% !important; background: white !important; border: 2px solid #dee2e6 !important; padding: 0 !important; margin: 0 !important; border-radius: 8px !important; overflow: hidden !important; box-shadow: 0 4px 6px rgba(0,0,0,0.1) !important;">
+                                            <table class="table table-bordered mb-0" style="width: 100% !important; max-width: 100% !important; background: white !important; border: none !important; border-radius: 0 !important; margin: 0 !important;">
+                                                <tbody>
+                                                    <tr>
+                                                        <th scope="row" style="width: 200px; color: black !important; background: #f8f9fa !important; border: 1px solid #dee2e6 !important; font-weight: 600; padding: 15px 20px;">Pesticide Name</th>
+                                                        <td style="color: black !important; background: white !important; border: 1px solid #dee2e6 !important; padding: 15px 20px; font-weight: 500;">{{ pesticide.name }}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th scope="row" style="width: 200px; color: black !important; background: #f8f9fa !important; border: 1px solid #dee2e6 !important; font-weight: 600; padding: 15px 20px;">Category / Type</th>
+                                                        <td style="color: black !important; background: white !important; border: 1px solid #dee2e6 !important; padding: 15px 20px; font-weight: 500;"><span class="badge bg-primary" style="background: #007bff !important; color: white !important; border: 1px solid #0056b3 !important;">{{ pesticide.category }}</span></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th scope="row" style="width: 200px; color: black !important; background: #f8f9fa !important; border: 1px solid #dee2e6 !important; font-weight: 600; padding: 15px 20px;">Formulation</th>
+                                                        <td style="color: black !important; background: white !important; border: 1px solid #dee2e6 !important; padding: 15px 20px; font-weight: 500;">{{ pesticide.formulation }}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th scope="row" style="width: 200px; color: black !important; background: #f8f9fa !important; border: 1px solid #dee2e6 !important; font-weight: 600; padding: 15px 20px;">Price Range (₹)</th>
+                                                        <td style="color: black !important; background: white !important; border: 1px solid #dee2e6 !important; padding: 15px 20px; font-weight: 600;">{{ pesticide.price_range }}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th scope="row" style="width: 200px; color: black !important; background: #f8f9fa !important; border: 1px solid #dee2e6 !important; font-weight: 600; padding: 15px 20px;">Unit / Pack</th>
+                                                        <td style="color: black !important; background: white !important; border: 1px solid #dee2e6 !important; padding: 15px 20px; font-weight: 500;">{{ pesticide.unit_pack }}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th scope="row" style="width: 200px; color: black !important; background: #f8f9fa !important; border: 1px solid #dee2e6 !important; font-weight: 600; padding: 15px 20px;">Effect / Crop Target</th>
+                                                        <td style="color: black !important; background: white !important; border: 1px solid #dee2e6 !important; padding: 15px 20px; font-weight: 500;">{{ pesticide.effect_target }}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th scope="row" style="width: 200px; color: black !important; background: #f8f9fa !important; border: 1px solid #dee2e6 !important; font-weight: 600; padding: 15px 20px;">Source</th>
+                                                        <td style="color: black !important; background: white !important; border: 1px solid #dee2e6 !important; padding: 15px 20px; font-weight: 500;">{{ pesticide.source }}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th scope="row" style="width: 200px; color: black !important; background: #f8f9fa !important; border: 1px solid #dee2e6 !important; font-weight: 600; padding: 15px 20px;">Shopping Link</th>
+                                                        <td style="color: black !important; background: white !important; border: 1px solid #dee2e6 !important; padding: 15px 20px; font-weight: 500;">
+                                                            <a href="{{ pesticide.shopping_link }}"
+                                                               target="_blank"
+                                                               class="btn btn-primary btn-sm"
+                                                               style="background: #007bff !important; border: 1px solid #0056b3 !important; color: white !important; padding: 0.5rem 1rem !important; border-radius: 20px !important; font-size: 0.85rem !important; transition: all 0.3s ease !important;"
+                                                               onclick="window.open(this.href, '_blank')">
+                                                                <i class="fas fa-shopping-cart"></i> Buy Now
+                                                            </a>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+
+                                <!-- No results message -->
+                                {% if search_query and not results and not error %}
+                                <div class="alert alert-info" role="alert">
+                                    <i class="fas fa-info-circle"></i> No pesticides found matching your search. Try a different name or check the spelling.
+                                </div>
+                                {% endif %}
+
+                                <!-- Instructions -->
+                                <div class="alert alert-light mt-4" role="alert">
+                                    <h6 style="color: #333;"><i class="fas fa-info-circle"></i> How to use:</h6>
+                                    <ul class="mb-0" style="color: #333;">
+                                        <li>Type the name of any pesticide (e.g., "Chlorpyrifos", "Neem oil", "Dimethoate") in the search box above</li>
+                                        <li>You can also select from the dropdown list of available pesticides</li>
+                                        <li>Click "Search Pesticide" to view detailed information including price, usage, and shopping links</li>
+                                        <li>All shopping links open in new tabs for your convenience</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Sidebar Toggle Script -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    const sidebar = document.getElementById('sidebar');
+    const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+    sidebarToggle.addEventListener('click', function() {
+        sidebar.classList.toggle('open');
+        sidebarOverlay.classList.toggle('show');
+    });
+
+    sidebarOverlay.addEventListener('click', function() {
+        sidebar.classList.remove('open');
+        sidebarOverlay.classList.remove('show');
+    });
+});
+</script>
+
+<style>
+/* Sidebar Toggle Styles */
+.sidebar-toggle-container {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1001;
+}
+
+.sidebar-toggle-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.sidebar-toggle-btn:hover {
+    transform: scale(1.1);
+    background: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Collapsible Sidebar */
+.sidebar-container {
+    position: fixed;
+    top: 0;
+    left: -350px;
+    width: 320px;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: left 0.3s ease;
+    z-index: 1000;
+    overflow-y: auto;
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 2px 0 20px rgba(0, 0, 0, 0.2);
+}
+
+.sidebar-container.open {
+    left: 0;
+}
+
+.sidebar-content {
+    padding: 2rem 1rem;
+    color: #333;
+}
+
+.sidebar-logo .logo-icon-large {
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    font-size: 2rem;
+    color: #333;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar-title {
+    color: #333;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.sidebar-subtitle {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 0;
+}
+
+.nav-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-item {
+    margin-bottom: 0.5rem;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    text-decoration: none;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.nav-link:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateX(5px);
+}
+
+.nav-icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+    font-size: 1.2rem;
+    color: #333;
+}
+
+.nav-text span {
+    display: block;
+    font-weight: 600;
+    color: #333;
+    font-size: 1rem;
+}
+
+.nav-text small {
+    display: block;
+    color: #666;
+    font-size: 0.8rem;
+    margin-top: 2px;
+}
+
+.nav-item.active .nav-link {
+    background: rgba(255, 255, 255, 0.3);
+    border-left: 3px solid rgba(255, 255, 255, 0.8);
+}
+
+.nav-item.active .nav-text span {
+    color: #333;
+    font-weight: 700;
+}
+
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.sidebar-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.main-content-area {
+    padding-left: 0;
+    transition: padding-left 0.3s ease;
+}
+
+.sidebar-container.open ~ .main-content-area {
+    padding-left: 350px;
+}
+
+@media (max-width: 768px) {
+    .sidebar-container {
+        width: 280px;
+        left: -280px;
+    }
+
+    .sidebar-container.open ~ .main-content-area {
+        padding-left: 280px;
+    }
+
+    .sidebar-content {
+        padding: 1.5rem 1rem;
+    }
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/pesticide_info.js') }}"></script>
+{% endblock %}

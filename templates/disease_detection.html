@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+
+{% block title %}Disease Detection - AgriAI{% endblock %}
+
+{% block extra_css %}
+<style>
+    .upload-container {
+        background: #f8f9fa86;
+        border: 2px dashed #dee2e677;
+        border-radius: 10px;
+        padding: 2rem;
+        text-align: center;
+        margin-bottom: 2rem;
+        transition: all 0.3s ease;
+    }
+
+    .upload-container:hover {
+        border-color: #0d6efd;
+        background: #f1f8ff07;
+    }
+
+    .image-preview {
+        max-width: 100%;
+        max-height: 300px;
+        margin: 1rem 0;
+        display: none;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .result-card {
+        display: none;
+        margin-top: 2rem;
+        padding: 1.5rem;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        background: #91ca96;
+    }
+
+    .disease-name {
+        color: #198754;
+        font-weight: bold;
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .scientific-name {
+        color: #6c757d42;
+        font-style: italic;
+        margin-bottom: 1rem;
+        display: block;
+    }
+
+    .confidence {
+        font-size: 1.1rem;
+        font-weight: 500;
+    }
+
+    .confidence-value {
+        color: #0d6efd;
+        font-weight: bold;
+    }
+
+    .loading {
+        display: none;
+        text-align: center;
+        margin: 2rem 0;
+    }
+
+    .spinner-border {
+        width: 3rem;
+        height: 3rem;
+    }
+
+    .btn-detect {
+        padding: 0.5rem 2rem;
+        font-weight: 500;
+    }
+
+    .alert {
+        margin-top: 1rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <h1 class="text-center mb-4">Disease Detection</h1>
+            <p class="text-center mb-4" style="color: #000000 !important; font-weight: 500;">
+                Upload an image of a plant leaf with disease symptoms. We'll detect the most likely disease using AI.
+            </p>
+
+            <!-- Upload box -->
+            <div class="upload-container">
+                <i class="fas fa-leaf fa-3x mb-3" style="color: #28a745;"></i>
+                <h4>Upload Plant Image</h4>
+                <p style="color: #000000 !important;">Supported formats: JPG, PNG, WEBP (Max 5MB)</p>
+                <input
+                    type="file"
+                    id="imageUpload"
+                    accept="image/jpeg, image/png, image/webp"
+                    class="form-control d-none"
+                >
+                <button class="btn btn-outline-primary btn-lg mt-2" id="selectImageBtn">
+                    <i class="fas fa-cloud-upload-alt me-2"></i>Choose Image
+                </button>
+                <div class="mt-3">
+                    <img id="imagePreview" class="image-preview img-fluid" alt="Preview">
+                </div>
+            </div>
+
+            <!-- Detect button -->
+            <div class="text-center">
+                <button id="detectBtn" class="btn btn-success btn-lg btn-detect" style="background-color: #28a745 !important; border-color: #28a745 !important; color: #000000 !important;" disabled>
+                    <i class="fas fa-search me-2"></i>Detect Disease
+                </button>
+            </div>
+
+            <!-- Loading -->
+            <div class="loading">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p class="mt-2">Analyzing image for diseases...</p>
+            </div>
+
+            <!-- Result -->
+            <div class="result-card">
+                <div class="text-center">
+                    <i class="fas fa-clipboard-check fa-3x mb-3" style="color: #198754;"></i>
+                    <h3>Detection Results</h3>
+                    <div class="disease-details mt-4">
+                        <span class="disease-name" id="diseaseName">-</span>
+                        <span class="scientific-name" id="scientificName">-</span>
+                        <div class="confidence">
+                            Confidence: <span class="confidence-value" id="confidenceValue">-</span>
+                        </div>
+                    </div>
+                    <div class="mt-4" id="diseaseInfo">
+                        <!-- Additional disease information can go here later -->
+                        <p class="text-muted">This is the most probable disease based on the uploaded image.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/disease-detection.js') }}"></script>
+{% endblock %}
+

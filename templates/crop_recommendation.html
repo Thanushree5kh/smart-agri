@@ -1,0 +1,445 @@
+{% extends "base.html" %}
+
+{% block title %}Crop Recommendation - AgriAI{% endblock %}
+
+{% block content %}
+<div class="container-fluid h-100">
+    <!-- Sidebar Toggle Button -->
+    <div class="sidebar-toggle-container">
+        <button id="sidebarToggle" class="sidebar-toggle-btn">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+
+    <!-- Collapsible Sidebar -->
+    <div id="sidebar" class="sidebar-container">
+        <div class="sidebar-content">
+            <!-- Logo Section -->
+            <div class="sidebar-logo text-center mb-4">
+                <div class="logo-icon-large mb-3">
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <h3 class="sidebar-title">AgriAI</h3>
+                <p class="sidebar-subtitle">Smart Farming Solutions</p>
+            </div>
+
+            <!-- Navigation Menu -->
+            <nav class="sidebar-nav">
+                <ul class="nav-list">
+                    <li class="nav-item active">
+                        <a href="{{ url_for('crop_recommendation') }}" class="nav-link">
+                            <div class="nav-icon">
+                                <i class="fas fa-seedling"></i>
+                            </div>
+                            <div class="nav-text">
+                                <span>Crop Recommendation</span>
+                                <small>Get personalized crop suggestions</small>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ url_for('irrigation_guidance') }}" class="nav-link">
+                            <div class="nav-icon">
+                                <i class="fas fa-tint"></i>
+                            </div>
+                            <div class="nav-text">
+                                <span>Irrigation Guidance</span>
+                                <small>Optimize water usage</small>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ url_for('pesticide_suggestion') }}" class="nav-link">
+                            <div class="nav-icon">
+                                <i class="fas fa-bug"></i>
+                            </div>
+                            <div class="nav-text">
+                                <span>Pest Control</span>
+                                <small>Smart pest management</small>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ url_for('crop_profitability') }}" class="nav-link">
+                            <div class="nav-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="nav-text">
+                                <span>Profitability</span>
+                                <small>Maximize your profits</small>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ url_for('government_schemes') }}" class="nav-link">
+                            <div class="nav-icon">
+                                <i class="fas fa-hand-holding-heart"></i>
+                            </div>
+                            <div class="nav-text">
+                                <span>Government Schemes</span>
+                                <small>Explore farmer benefits</small>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ url_for('pesticide_information') }}" class="nav-link">
+                            <div class="nav-icon">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <div class="nav-text">
+                                <span>Pesticide Info</span>
+                                <small>Complete database</small>
+                            </div>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+        </div>
+    </div>
+
+    <!-- Sidebar Overlay -->
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <!-- Main Content Area -->
+    <div class="main-content-area">
+        <!-- Hero Section with Floating Icons -->
+        <div class="hero-section position-relative" style="min-height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden; padding: 2rem;">
+            <!-- Animated Background Elements -->
+            <div class="hero-bg-elements">
+                <div class="floating-shape shape-1"></div>
+                <div class="floating-shape shape-2"></div>
+                <div class="floating-shape shape-3"></div>
+                <div class="floating-shape shape-4"></div>
+                <div class="floating-shape shape-5"></div>
+            </div>
+
+            <!-- Floating Icons -->
+            <div class="floating-icons">
+                <div class="icon-float" style="top: 20%; left: 20%; animation-delay: 0s;">
+                    <i class="fas fa-seedling" style="font-size: 2rem; color: rgba(255,255,255,0.7);"></i>
+                </div>
+                <div class="icon-float" style="top: 60%; left: 60%; animation-delay: 1s;">
+                    <i class="fas fa-leaf" style="font-size: 2rem; color: rgba(255,255,255,0.7);"></i>
+                </div>
+                <div class="icon-float" style="top: 10%; left: 70%; animation-delay: 2s;">
+                    <i class="fas fa-water" style="font-size: 2rem; color: rgba(255,255,255,0.7);"></i>
+                </div>
+                <div class="icon-float" style="top: 70%; left: 10%; animation-delay: 3s;">
+                    <i class="fas fa-tractor" style="font-size: 2rem; color: rgba(255,255,255,0.7);"></i>
+                </div>
+                <div class="icon-float" style="top: 40%; left: 80%; animation-delay: 4s;">
+                    <i class="fas fa-sun" style="font-size: 2rem; color: rgba(255,255,255,0.7);"></i>
+                </div>
+            </div>
+
+            <div class="container position-relative z-index-2">
+                <div class="row align-items-center">
+                    <div class="col-lg-8 mx-auto">
+                        <div class="hero-content text-center text-white">
+                            <h1 class="hero-title mb-4" style="font-size: 3.5rem; font-weight: 800; line-height: 1.2; background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.7) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                                🌱 Crop Recommendation
+                            </h1>
+                            <p class="hero-description mb-4" style="font-size: 1.3rem; line-height: 1.6; color: rgba(255,255,255,0.9); max-width: 600px; margin: 0 auto;">
+                                Get personalized crop suggestions based on your soil conditions, weather patterns, and market trends.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row justify-content-center mt-5">
+                    <div class="col-lg-10">
+                        <div class="card shadow-lg">
+                            <div class="card-body">
+                                <form id="cropForm">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <h5 class="mb-3">Soil Parameters (Optional)</h5>
+                                            <div class="mb-3">
+                                                <label for="N" class="form-label">Nitrogen (N) in kg/ha</label>
+                                                <input type="number" class="form-control" id="N" placeholder="Enter nitrogen level">
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="P" class="form-label">Phosphorus (P) in kg/ha</label>
+                                                <input type="number" class="form-control" id="P" placeholder="Enter phosphorus level">
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="K" class="form-label">Potassium (K) in kg/ha</label>
+                                                <input type="number" class="form-control" id="K" placeholder="Enter potassium level">
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="ph" class="form-label">Soil pH</label>
+                                                <input type="number" step="0.1" class="form-control" id="ph" placeholder="Enter soil pH">
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="soilTypeCrop" class="form-label">Soil Type</label>
+                                                <select class="form-select" id="soilTypeCrop">
+                                                    <option value="">Select soil type</option>
+                                                    <option value="clay">Clay</option>
+                                                    <option value="loam">Loam</option>
+                                                    <option value="sandy">Sandy</option>
+                                                    <option value="silty">Silty</option>
+                                                    <option value="sandy_loam">Sandy Loam</option>
+                                                    <option value="silty_loam">Silty Loam</option>
+                                                    <option value="clay_loam">Clay Loam</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <h5 class="mb-3">Weather Parameters</h5>
+                                            <div class="mb-3">
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <label for="temperature" class="form-label mb-0">Temperature (°C)</label>
+                                                    <button type="button" class="btn btn-sm btn-outline-primary" onclick="getWeatherForForm('temperature', 'humidity')">
+                                                        <i class="fas fa-cloud-sun me-1"></i> Get Weather
+                                                    </button>
+                                                </div>
+                                                <input type="number" step="0.1" class="form-control mt-2" id="temperature" required>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="humidity" class="form-label">Humidity (%)</label>
+                                                <input type="number" class="form-control" id="humidity" required>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="rainfall" class="form-label">Rainfall (mm) - Optional</label>
+                                                <input type="number" step="0.1" class="form-control" id="rainfall">
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="cropType" class="form-label">Crop Type (Optional)</label>
+                                                <select class="form-select" id="cropType">
+                                                    <option value="">Any Type</option>
+                                                    <option value="vegetable">Vegetable</option>
+                                                    <option value="fruit">Fruit</option>
+                                                    <option value="cereal">Cereal</option>
+                                                    <option value="flower">Flower</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="text-center mt-4 btn-section">
+                                        <button type="submit" class="btn btn-success btn-lg">
+                                            <i class="fas fa-search"></i> Get Recommendations
+                                        </button>
+                                    </div>
+                                </form>
+
+                                <div id="cropResult" class="mt-4"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Sidebar Toggle Script -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    const sidebar = document.getElementById('sidebar');
+    const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+    sidebarToggle.addEventListener('click', function() {
+        sidebar.classList.toggle('open');
+        sidebarOverlay.classList.toggle('show');
+    });
+
+    sidebarOverlay.addEventListener('click', function() {
+        sidebar.classList.remove('open');
+        sidebarOverlay.classList.remove('show');
+    });
+});
+</script>
+
+<style>
+/* Sidebar Toggle Styles */
+.sidebar-toggle-container {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1001;
+}
+
+.sidebar-toggle-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.sidebar-toggle-btn:hover {
+    transform: scale(1.1);
+    background: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Collapsible Sidebar */
+.sidebar-container {
+    position: fixed;
+    top: 0;
+    left: -350px;
+    width: 320px;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: left 0.3s ease;
+    z-index: 1000;
+    overflow-y: auto;
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 2px 0 20px rgba(0, 0, 0, 0.2);
+}
+
+.sidebar-container.open {
+    left: 0;
+}
+
+.sidebar-content {
+    padding: 2rem 1rem;
+    color: #333;
+}
+
+.sidebar-logo .logo-icon-large {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.1));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    font-size: 2rem;
+    color: #333;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar-title {
+    color: #333;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.sidebar-subtitle {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 0;
+}
+
+.nav-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-item {
+    margin-bottom: 0.5rem;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    text-decoration: none;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.nav-link:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateX(5px);
+}
+
+.nav-icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+    font-size: 1.2rem;
+    color: #333;
+}
+
+.nav-text span {
+    display: block;
+    font-weight: 600;
+    color: #333;
+    font-size: 1rem;
+}
+
+.nav-text small {
+    display: block;
+    color: #666;
+    font-size: 0.8rem;
+    margin-top: 2px;
+}
+
+.nav-item.active .nav-link {
+    background: rgba(255, 255, 255, 0.3);
+    border-left: 3px solid rgba(255, 255, 255, 0.8);
+}
+
+.nav-item.active .nav-text span {
+    color: #333;
+    font-weight: 700;
+}
+
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.sidebar-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.main-content-area {
+    padding-left: 0;
+    transition: padding-left 0.3s ease;
+}
+
+.sidebar-container.open ~ .main-content-area {
+    padding-left: 350px;
+}
+
+@media (max-width: 768px) {
+    .sidebar-container {
+        width: 280px;
+        left: -280px;
+    }
+
+    .sidebar-container.open ~ .main-content-area {
+        padding-left: 280px;
+    }
+
+    .sidebar-content {
+        padding: 1.5rem 1rem;
+    }
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/crop.js') }}"></script>
+{% endblock %}

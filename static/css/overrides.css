@@ -1,0 +1,494 @@
+/* Override any remaining styles that might be causing issues */
+
+/* Ensure full viewport height and width */
+html, body, .main-content, .main-content-area {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 100vh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow-x: hidden;
+}
+
+/* Remove all backgrounds and borders */
+* {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+}
+
+/* Ensure text is white and readable */
+body, h1, h2, h3, h4, h5, h6, p, span, div, label, a, li, td, th, 
+.text-muted, .text-dark, .text-secondary, .text-body, .text-black-50 {
+    color: #ffffff !important;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.3);
+}
+
+/* Make sure links are visible */
+a, a:hover, a:focus, a:active {
+    color: #ffffff !important;
+    text-decoration: none !important;
+}
+
+/* Remove any remaining card styles */
+.card, .card-body, .card-header, .card-footer, .card-img, .card-img-top, .card-img-bottom {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Remove table borders */
+table, .table, .table th, .table td, .table thead th, .table-bordered, 
+.table-bordered th, .table-bordered td, .table-striped tbody tr:nth-of-type(odd) {
+    background: transparent !important;
+    border: none !important;
+}
+
+/* Form controls with black text */
+.form-control, .form-select, .form-check-input, .form-range, .input-group-text,
+.form-control:focus, .form-select:focus, .form-check-input:focus, .form-range:focus,
+input[type="text"], input[type="number"], input[type="email"], input[type="password"],
+input[type="date"], input[type="time"], input[type="datetime-local"],
+input[type="search"], input[type="tel"], input[type="url"],
+select, textarea, option, optgroup, datalist, fieldset {
+    background: #ffffff !important;
+    border: 1px solid #ced4da !important;
+    box-shadow: none !important;
+    color: #000000 !important;
+    border-radius: 4px !important;
+    padding: 0.5rem 0.75rem !important;
+    transition: all 0.2s ease;
+}
+
+/* Ensure text is visible in inputs */
+input, select, textarea {
+    color: #000000 !important;
+}
+
+/* Remove any text shadow that might make text hard to read */
+input, select, textarea, .form-control, .form-select {
+    text-shadow: none !important;
+}
+
+/* Ensure dropdown text is black */
+.dropdown-menu, .dropdown-item {
+    color: #000000 !important;
+}
+
+.dropdown-item:hover, .dropdown-item:focus {
+    background-color: #f8f9fa !important;
+    color: #000000 !important;
+}
+
+/* Make sure all sections are full width */
+section, .section, .hero-section, .features-section, .quick-tools-section, 
+.beautiful-features-section, .integration-flow, .success-metrics {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+}
+
+/* Ensure images don't have borders */
+img, svg, .img-fluid, .rounded, .rounded-circle, .img-thumbnail {
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Remove any remaining shadows and outlines */
+:focus, :active, :hover, :visited, :link, :target {
+    outline: none !important;
+    box-shadow: none !important;
+    text-decoration: none !important;
+}
+
+/* Make sure all buttons are styled consistently */
+.btn, .btn-primary, .btn-secondary, .btn-success, .btn-info, .btn-warning, 
+.btn-danger, .btn-light, .btn-dark, .btn-outline-primary, .btn-outline-secondary, 
+.btn-outline-success, .btn-outline-info, .btn-outline-warning, .btn-outline-danger, 
+.btn-outline-light, .btn-outline-dark, .btn-link {
+    background: rgba(255,255,255,0.1) !important;
+    border: 1px solid rgba(255,255,255,0.2) !important;
+    color: #ffffff !important;
+    text-shadow: none !important;
+    transition: all 0.3s ease;
+}
+
+.btn:hover, .btn:focus, .btn:active {
+    background: rgba(255,255,255,0.2) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2) !important;
+    color: #ffffff !important;
+}
+
+/* Make sure all form elements are visible */
+label, .form-label, .form-text, .invalid-feedback, .valid-feedback {
+    color: #ffffff !important;
+}
+
+/* Ensure dropdowns are styled correctly */
+.dropdown-menu, .dropdown-item, .dropdown-divider, .dropdown-header {
+    background: rgba(0,0,0,0.8) !important;
+    color: #ffffff !important;
+    border: none !important;
+}
+
+.dropdown-item:hover, .dropdown-item:focus {
+    background: rgba(255,255,255,0.1) !important;
+    color: #ffffff !important;
+}
+
+/* Make sure modals are styled correctly */
+.modal, .modal-content, .modal-header, .modal-body, .modal-footer {
+    background: rgba(0,0,0,0.9) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255,255,255,0.1) !important;
+}
+
+/* Ensure tooltips and popovers are visible */
+.tooltip, .tooltip-inner, .bs-tooltip-auto[x-placement^=top] .arrow::before, 
+.bs-tooltip-top .arrow::before, .popover, .popover-header, .popover-body {
+    background: rgba(0,0,0,0.9) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255,255,255,0.1) !important;
+}
+
+/* Make sure all form elements have proper contrast */
+::placeholder, .form-control::placeholder, .form-select::placeholder {
+    color: rgba(255,255,255,0.6) !important;
+    opacity: 1;
+}
+
+/* Ensure all text is visible on the background */
+.text-white, .text-light, .text-white-50, .text-light-50 {
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5) !important;
+}
+
+/* Make sure all icons are visible */
+.fa, .fas, .far, .fal, .fab, .bi {
+    color: #ffffff !important;
+}
+
+/* Ensure all form elements are properly spaced */
+.form-group, .input-group, .form-row, .row {
+    margin-bottom: 1rem;
+}
+
+/* Make sure all images are responsive */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Ensure all sections have proper spacing */
+section, .section, .container, .container-fluid {
+    padding: 2rem 0 !important;
+}
+
+/* Make sure the sidebar is styled correctly */
+.sidebar, .sidebar-container, .sidebar-content, .sidebar-nav, .nav-list, .nav-item, .nav-link {
+    background: transparent !important;
+    border: none !important;
+    color: #ffffff !important;
+}
+
+/* Ensure the navigation is visible */
+.navbar, .navbar-brand, .navbar-nav, .nav-link, .navbar-toggler {
+    background: transparent !important;
+    color: #ffffff !important;
+    border: none !important;
+}
+
+/* Make sure the hero section is full height */
+.hero-section {
+    min-height: 100vh !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Override styles to ensure full screen and white text */
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    color: #ffffff !important;
+}
+
+/* Hide blurry background shapes */
+.hero-bg-elements,
+.floating-shape,
+.shape-1,
+.shape-2,
+.shape-3,
+.shape-4,
+.shape-5 {
+    display: none !important;
+}
+
+/* Ensure hero section has proper spacing without the shapes */
+.hero-section {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Keep floating icons visible */
+.floating-icons {
+    display: block !important;
+}
+
+/* Remove any blur effects */
+.hero-content,
+.hero-title,
+.hero-subtitle,
+.hero-description {
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5) !important;
+    background: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+/* Ensure text is clearly visible */
+h1, h2, h3, h4, h5, h6, p {
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.7) !important;
+    position: relative;
+    z-index: 2;
+}
+
+/* Ensure the footer is styled correctly */
+.footer, .footer-top, .footer-bottom, .footer-widget, .footer-links {
+    background: transparent !important;
+    color: #ffffff !important;
+    border: none !important;
+}
+
+/* Make sure all form elements are visible on focus */
+.form-control:focus, .form-select:focus, .form-check-input:focus, .form-range:focus {
+    border-color: rgba(255,255,255,0.3) !important;
+    box-shadow: 0 0 0 0.2rem rgba(255,255,255,0.1) !important;
+}
+
+/* Ensure all alerts are visible */
+.alert, .alert-primary, .alert-secondary, .alert-success, .alert-danger, 
+.alert-warning, .alert-info, .alert-light, .alert-dark {
+    background: rgba(0,0,0,0.7) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255,255,255,0.1) !important;
+}
+
+/* Make sure all badges are visible */
+.badge, .badge-primary, .badge-secondary, .badge-success, .badge-danger, 
+.badge-warning, .badge-info, .badge-light, .badge-dark {
+    background: rgba(255,255,255,0.1) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255,255,255,0.2) !important;
+}
+
+/* Ensure all progress bars are visible */
+.progress, .progress-bar {
+    background: rgba(255,255,255,0.1) !important;
+    border-radius: 0 !important;
+    height: 4px !important;
+}
+
+/* Make sure all list groups are styled correctly */
+.list-group, .list-group-item {
+    background: transparent !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255,255,255,0.1) !important;
+}
+
+/* Ensure all blockquotes are visible */
+blockquote, .blockquote, .blockquote-footer {
+    color: #ffffff !important;
+    border-left: 4px solid rgba(255,255,255,0.2) !important;
+}
+
+/* Make sure all code elements are visible */
+code, kbd, pre, samp, .code, .code-block {
+    background: rgba(0,0,0,0.3) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255,255,255,0.1) !important;
+}
+
+/* Ensure all form validation messages are visible */
+.invalid-feedback, .valid-feedback, .form-text {
+    color: #ffffff !important;
+    opacity: 0.8;
+}
+
+/* Make sure all form controls are visible */
+.form-control-plaintext {
+    color: #ffffff !important;
+}
+
+/* Ensure all form check and radio buttons are visible */
+.form-check-input:checked {
+    background-color: #ffffff !important;
+    border-color: #ffffff !important;
+}
+
+/* Make sure all form switches are visible */
+.form-switch .form-check-input:checked {
+    background-color: #ffffff !important;
+    border-color: #ffffff !important;
+}
+
+/* Ensure all form ranges are visible */
+.form-range::-webkit-slider-thumb {
+    background: #ffffff !important;
+}
+
+.form-range::-moz-range-thumb {
+    background: #ffffff !important;
+}
+
+.form-range::-ms-thumb {
+    background: #ffffff !important;
+}
+
+/* Make sure all form file inputs are visible */
+.form-control[type="file"] {
+    color: #ffffff !important;
+}
+
+/* Ensure all form select elements are visible */
+.form-select {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23000000' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e") !important;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+}
+
+/* Ensure placeholder text is visible */
+::placeholder, .form-control::placeholder {
+    color: #6c757d !important;
+    opacity: 1 !important;
+}
+
+/* Form validation icons and styles */
+.was-validated .form-control:valid, .form-control.is-valid,
+.was-validated .form-select:valid, .form-select.is-valid {
+    border-color: #198754 !important;
+    padding-right: 2.5rem !important; /* Add padding for the icon */
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3e%3cpath fill='%23198754' d='M2.3 6.73L.6 4.53c-.4-1.04.46-1.4 1.1-.8l1.1 1.4 3.4-3.8c.6-.63 1.6-.27 1.2.7l-4 4.6c-.43.5-.8.4-1.1.1z'/%3e%3c/svg%3e") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 0.75rem center !important;
+    background-size: 1.25rem 1.25rem !important;
+}
+
+.was-validated .form-control:invalid, .form-control.is-invalid,
+.was-validated .form-select:invalid, .form-select.is-invalid {
+    border-color: #dc3545 !important;
+    padding-right: 2.5rem !important; /* Add padding for the icon */
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' width='12' height='12' fill='none' stroke='%23dc3545'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath stroke-linejoin='round' d='M5.8 3.6h.4L6 6.5z'/%3e%3ccircle cx='6' cy='8.2' r='.6' fill='%23dc3545' stroke='none'/%3e%3c/svg%3e") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 0.75rem center !important;
+    background-size: 1.25rem 1.25rem !important;
+}
+
+/* Ensure the validation feedback is visible */
+.valid-feedback, .invalid-feedback {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.875em;
+    color: #198754 !important; /* Green for valid feedback */
+}
+
+.invalid-feedback {
+    color: #dc3545 !important; /* Red for invalid feedback */
+}
+
+/* Make sure the form control text is black */
+.form-control, .form-select {
+    color: #000000 !important;
+}
+
+/* Ensure the text doesn't go under the validation icon */
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+input[type="time"],
+input[type="datetime-local"],
+input[type="search"],
+input[type="tel"],
+input[type="url"],
+select,
+textarea {
+    padding-right: 2.5rem !important;
+}
+
+/* Make sure all form validation tooltips are visible */
+.tooltip-inner {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+}
+
+.bs-tooltip-auto[data-popper-placement^=top] .tooltip-arrow::before, 
+.bs-tooltip-top .tooltip-arrow::before {
+    border-top-color: #ffffff !important;
+}
+
+/* Form validation focus states */
+.was-validated .form-control:valid:focus, .form-control.is-valid:focus,
+.was-validated .form-select:valid:focus, .form-select.is-valid:focus {
+    border-color: #198754 !important;
+    box-shadow: 0 0 0 0.25rem rgba(25, 135, 84, 0.25) !important;
+    outline: none;
+}
+
+.was-validated .form-control:invalid:focus, .form-control.is-invalid:focus,
+.was-validated .form-select:invalid:focus, .form-select.is-invalid:focus {
+    border-color: #dc3545 !important;
+    box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.25) !important;
+    outline: none;
+}
+
+/* Ensure form controls have consistent appearance */
+.form-control, .form-select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-color: #ffffff !important;
+    background-clip: padding-box;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+/* Style for select dropdown arrow */
+.form-select {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 0.75rem center !important;
+    background-size: 16px 12px !important;
+    padding-right: 2.5rem !important;
+}
+
+/* Ensure the text is readable in dropdowns */
+option {
+    color: #000000 !important;
+    background-color: #ffffff !important;
+}
+
+/* Fix for input group text */
+.input-group-text {
+    color: #000000 !important;
+    background-color: #e9ecef !important;
+    border: 1px solid #ced4da !important;
+}
+
+/* Make sure all form validation feedback is visible */
+.valid-feedback {
+    color: #198754 !important;
+}
+
+.invalid-feedback {
+    color: #dc3545 !important;
+}

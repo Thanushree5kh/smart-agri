@@ -1,0 +1,429 @@
+{% extends "base.html" %}
+
+{% block title %}Crop Profitability - AgriAI{% endblock %}
+
+{% block content %}
+<div class="container-fluid h-100">
+    <!-- Sidebar Toggle Button -->
+    <div class="sidebar-toggle-container">
+        <button id="sidebarToggle" class="sidebar-toggle-btn">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+
+    <!-- Collapsible Sidebar -->
+    <div id="sidebar" class="sidebar-container">
+        <div class="sidebar-content">
+            <!-- Logo Section -->
+            <div class="sidebar-logo text-center mb-4">
+                <div class="logo-icon-large mb-3">
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <h3 class="sidebar-title">AgriAI</h3>
+                <p class="sidebar-subtitle">Smart Farming Solutions</p>
+            </div>
+
+            <!-- Navigation Menu -->
+            <nav class="sidebar-nav">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="{{ url_for('crop_recommendation') }}" class="nav-link">
+                            <div class="nav-icon">
+                                <i class="fas fa-seedling"></i>
+                            </div>
+                            <div class="nav-text">
+                                <span>Crop Recommendation</span>
+                                <small>Get personalized crop suggestions</small>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ url_for('irrigation_guidance') }}" class="nav-link">
+                            <div class="nav-icon">
+                                <i class="fas fa-tint"></i>
+                            </div>
+                            <div class="nav-text">
+                                <span>Irrigation Guidance</span>
+                                <small>Optimize water usage</small>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ url_for('pesticide_suggestion') }}" class="nav-link">
+                            <div class="nav-icon">
+                                <i class="fas fa-bug"></i>
+                            </div>
+                            <div class="nav-text">
+                                <span>Pest Control</span>
+                                <small>Smart pest management</small>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="nav-item active">
+                        <a href="{{ url_for('crop_profitability') }}" class="nav-link">
+                            <div class="nav-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="nav-text">
+                                <span>Profitability</span>
+                                <small>Maximize your profits</small>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ url_for('government_schemes') }}" class="nav-link">
+                            <div class="nav-icon">
+                                <i class="fas fa-hand-holding-heart"></i>
+                            </div>
+                            <div class="nav-text">
+                                <span>Government Schemes</span>
+                                <small>Explore farmer benefits</small>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ url_for('pesticide_information') }}" class="nav-link">
+                            <div class="nav-icon">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <div class="nav-text">
+                                <span>Pesticide Info</span>
+                                <small>Complete database</small>
+                            </div>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+        </div>
+    </div>
+
+    <!-- Sidebar Overlay -->
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <!-- Main Content Area -->
+    <div class="main-content-area">
+        <!-- Hero Section with Floating Icons -->
+        <div class="hero-section position-relative" style="min-height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden; padding: 2rem;">
+            <!-- Animated Background Elements -->
+            <div class="hero-bg-elements">
+                <div class="floating-shape shape-1"></div>
+                <div class="floating-shape shape-2"></div>
+                <div class="floating-shape shape-3"></div>
+                <div class="floating-shape shape-4"></div>
+                <div class="floating-shape shape-5"></div>
+            </div>
+
+            <!-- Floating Icons -->
+            <div class="floating-icons">
+                <div class="icon-float" style="top: 20%; left: 20%; animation-delay: 0s;">
+                    <i class="fas fa-chart-line" style="font-size: 2rem; color: rgba(255,255,255,0.7);"></i>
+                </div>
+                <div class="icon-float" style="top: 60%; left: 60%; animation-delay: 1s;">
+                    <i class="fas fa-coins" style="font-size: 2rem; color: rgba(255,255,255,0.7);"></i>
+                </div>
+                <div class="icon-float" style="top: 10%; left: 70%; animation-delay: 2s;">
+                    <i class="fas fa-dollar-sign" style="font-size: 2rem; color: rgba(255,255,255,0.7);"></i>
+                </div>
+                <div class="icon-float" style="top: 70%; left: 10%; animation-delay: 3s;">
+                    <i class="fas fa-chart-bar" style="font-size: 2rem; color: rgba(255,255,255,0.7);"></i>
+                </div>
+                <div class="icon-float" style="top: 40%; left: 80%; animation-delay: 4s;">
+                    <i class="fas fa-calculator" style="font-size: 2rem; color: rgba(255,255,255,0.7);"></i>
+                </div>
+            </div>
+
+            <div class="container position-relative z-index-2">
+                <div class="row align-items-center">
+                    <div class="col-lg-8 mx-auto">
+                        <div class="hero-content text-center text-white">
+                            <h1 class="hero-title mb-4" style="font-size: 3.5rem; font-weight: 800; line-height: 1.2; background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.7) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                                💰 Crop Profitability
+                            </h1>
+                            <p class="hero-description mb-4" style="font-size: 1.3rem; line-height: 1.6; color: rgba(255,255,255,0.9); max-width: 600px; margin: 0 auto;">
+                                Maximize your profits with data-driven crop recommendations based on market trends, costs, and regional analysis.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row justify-content-center mt-5">
+                    <div class="col-lg-10">
+                        <div class="card shadow-lg">
+                            <div class="card-body">
+                                <form id="profitabilityForm">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label for="crop_name" class="form-label">Crop Name</label>
+                                                <input type="text" class="form-control" id="crop_name" required
+                                                    placeholder="e.g., Paddy (Rice)">
+                                                <div class="form-text">Enter the name of the crop</div>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label for="area" class="form-label">Cultivation Area (acres)</label>
+                                                <input type="number" class="form-control" id="area" required
+                                                    min="0.1" step="0.1" placeholder="e.g., 1">
+                                                <div class="form-text">Total area to be cultivated</div>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label for="total_investment" class="form-label">Total Investment (₹/acre)</label>
+                                                <input type="number" class="form-control" id="total_investment" required
+                                                    min="0" step="1" placeholder="e.g., 22000">
+                                                <div class="form-text">Total investment per acre (seeds + inputs + labor + irrigation + machinery & transport)</div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6">
+
+
+                                            <div class="mb-3">
+                                                <label for="yield_per_acre" class="form-label">Expected Yield (quintals/acre)</label>
+                                                <input type="number" class="form-control" id="yield_per_acre" required
+                                                    min="0" step="0.1" placeholder="e.g., 25">
+                                                <div class="form-text">Expected crop production per acre in quintals</div>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label for="market_price" class="form-label">Market Price (₹/quintal)</label>
+                                                <div class="input-group">
+                                                    <input type="number" class="form-control" id="market_price" required
+                                                        min="0" step="1" placeholder="e.g., 2200">
+                                                    <a href="https://agmarknet.gov.in/home" target="_blank" class="btn btn-outline-secondary" title="Check current market prices">
+                                                        <i class="fas fa-external-link-alt"></i>
+                                                    </a>
+                                                </div>
+                                                <div class="form-text">Current selling price per quintal</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="text-center mt-4">
+                                        <button type="submit" class="btn btn-success btn-lg">
+                                            <i class="fas fa-calculator"></i> Calculate Profitability
+                                        </button>
+                                    </div>
+                                </form>
+
+                                <div id="profitabilityResult" class="mt-4"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Sidebar Toggle Script -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    const sidebar = document.getElementById('sidebar');
+    const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+    sidebarToggle.addEventListener('click', function() {
+        sidebar.classList.toggle('open');
+        sidebarOverlay.classList.toggle('show');
+    });
+
+    sidebarOverlay.addEventListener('click', function() {
+        sidebar.classList.remove('open');
+        sidebarOverlay.classList.remove('show');
+    });
+});
+</script>
+
+<style>
+/* Sidebar Toggle Styles */
+.sidebar-toggle-container {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1001;
+}
+
+.sidebar-toggle-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.sidebar-toggle-btn:hover {
+    transform: scale(1.1);
+    background: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Collapsible Sidebar */
+.sidebar-container {
+    position: fixed;
+    top: 0;
+    left: -350px;
+    width: 320px;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: left 0.3s ease;
+    z-index: 1000;
+    overflow-y: auto;
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 2px 0 20px rgba(0, 0, 0, 0.2);
+}
+
+.sidebar-container.open {
+    left: 0;
+}
+
+.sidebar-content {
+    padding: 2rem 1rem;
+    color: #333;
+}
+
+.sidebar-logo .logo-icon-large {
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    font-size: 2rem;
+    color: #333;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar-title {
+    color: #333;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.sidebar-subtitle {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 0;
+}
+
+.nav-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-item {
+    margin-bottom: 0.5rem;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    text-decoration: none;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.nav-link:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateX(5px);
+}
+
+.nav-icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+    font-size: 1.2rem;
+    color: #333;
+}
+
+.nav-text span {
+    display: block;
+    font-weight: 600;
+    color: #333;
+    font-size: 1rem;
+}
+
+.nav-text small {
+    display: block;
+    color: #666;
+    font-size: 0.8rem;
+    margin-top: 2px;
+}
+
+.nav-item.active .nav-link {
+    background: rgba(255, 255, 255, 0.3);
+    border-left: 3px solid rgba(255, 255, 255, 0.8);
+}
+
+.nav-item.active .nav-text span {
+    color: #333;
+    font-weight: 700;
+}
+
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.sidebar-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.main-content-area {
+    padding-left: 0;
+    transition: padding-left 0.3s ease;
+}
+
+.sidebar-container.open ~ .main-content-area {
+    padding-left: 350px;
+}
+
+@media (max-width: 768px) {
+    .sidebar-container {
+        width: 280px;
+        left: -280px;
+    }
+
+    .sidebar-container.open ~ .main-content-area {
+        padding-left: 280px;
+    }
+
+    .sidebar-content {
+        padding: 1.5rem 1rem;
+    }
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/profitability.js') }}"></script>
+{% endblock %}

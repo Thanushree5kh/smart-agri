@@ -1,0 +1,3855 @@
+/* Global Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Full Viewport Layout with Background Image */
+html {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+/* Body with background image for all pages */
+body {
+    min-height: 100vh;
+    background: url('../images/crops.jpg') no-repeat center center fixed !important;
+    background-size: cover !important;
+    -webkit-background-size: cover !important;
+    -moz-background-size: cover !important;
+    -o-background-size: cover !important;
+    background-attachment: fixed;
+    position: relative;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.8;
+    color: #000000 !important; /* Changed to black for better contrast */
+}
+
+/* Removed overlay to make background image fully visible */
+body::before {
+    content: none;
+}
+
+/* Ensure content stays above the overlay */
+.main-content, 
+.main-content-area, 
+.container, 
+.container-fluid,
+.navbar,
+.footer,
+.card,
+.modal-content {
+    position: relative;
+    z-index: 1;
+    color: #ffffff !important;
+}
+
+/* Ensure all text elements are white except form controls */
+body, 
+h1, h2, h3, h4, h5, h6,
+p, span, div, label, li, td, th, 
+.text-muted, .text-dark, .text-secondary, .text-body, .text-black-50,
+.navbar-brand, .nav-link, .dropdown-item,
+.card-title, .card-text, .form-label, .form-text,
+.alert, .btn, .badge, .list-group-item,
+.section-title, .section-subtitle,
+.solution-card h3, .solution-card p,
+.feature-card-new h3, .feature-card-new p,
+.tool-card h3, .tool-card p {
+    color: #ffffff !important;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+/* Form controls with black text */
+input, select, textarea, option, optgroup, datalist, fieldset,
+.form-control, .form-select, .form-check-input, .form-range, .input-group-text {
+    color: #000000 !important;
+    background-color: #ffffff !important;
+}
+
+/* Ensure dropdown text is black */
+.dropdown-menu, .dropdown-item {
+    color: #000000 !important;
+}
+
+.dropdown-item:hover, .dropdown-item:focus {
+    background-color: #f8f9fa !important;
+    color: #000000 !important;
+}
+
+/* Placeholder text color */
+::placeholder, .form-control::placeholder {
+    color: #6c757d !important;
+    opacity: 1 !important;
+}
+
+/* Add spacing between sections */
+.features-section,
+.quick-tools-section,
+.beautiful-features-section {
+    padding: 4rem 0 !important;
+    margin: 2rem 0 !important;
+}
+
+/* Add spacing between cards */
+.solution-card,
+.tool-card,
+.feature-card-new {
+    margin-bottom: 2rem !important;
+    padding: 1.5rem !important;
+    transition: all 0.3s ease !important;
+}
+
+/* Ensure proper spacing between paragraphs */
+p {
+    margin-bottom: 1.5rem !important;
+    line-height: 1.8 !important;
+}
+
+/* Style for section headers */
+.section-header {
+    margin-bottom: 3rem !important;
+}
+
+.section-title {
+    font-size: 2.5rem !important;
+    margin-bottom: 1rem !important;
+}
+
+.section-subtitle {
+    font-size: 1.25rem !important;
+    margin-bottom: 1.5rem !important;
+    opacity: 0.9 !important;
+}
+
+/* Card hover effects */
+.solution-card:hover,
+.tool-card:hover,
+.feature-card-new:hover {
+    transform: translateY(-5px) !important;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2) !important;
+}
+
+/* Ensure proper spacing in lists */
+ul, ol {
+    margin-bottom: 1.5rem !important;
+    padding-left: 1.5rem !important;
+}
+
+li {
+    margin-bottom: 0.75rem !important;
+}
+
+/* Additional spacing for better visual hierarchy */
+.solution-card h3,
+.tool-card h3,
+.feature-card-new h3 {
+    margin-bottom: 1rem !important;
+}
+
+.solution-card p,
+.tool-card p,
+.feature-card-new p {
+    margin-bottom: 1.5rem !important;
+}
+
+/* How It Works Section */
+.how-it-works {
+    padding: 60px 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    border-radius: 15px;
+    margin: 30px 0;
+}
+
+.how-it-works .section-title {
+    text-align: center;
+    margin-bottom: 50px;
+    color: #ffffff !important;
+}
+
+.how-it-works .step {
+    text-align: center;
+    padding: 0 20px;
+    margin-bottom: 30px;
+}
+
+.how-it-works .step-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    color: #9e9e9e; /* Grey color for icons */
+    transition: all 0.3s ease;
+    border: 2px solid #9e9e9e;
+}
+
+.how-it-works .step:hover .step-icon {
+    background-color: rgba(158, 158, 158, 0.2);
+    transform: translateY(-5px);
+}
+
+.how-it-works .step h4 {
+    margin: 20px 0 15px;
+    color: #ffffff !important;
+    font-size: 1.4rem;
+}
+
+.how-it-works .step p {
+    color: #e0e0e0 !important;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* Ensure links are visible */
+a, a:hover, a:focus, a:active {
+    color: #ffffff !important;
+    text-decoration: none !important;
+}
+
+/* Make sure form controls are visible */
+.form-control, 
+.form-select, 
+.form-check-input, 
+.input-group-text {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    color: #ffffff !important;
+}
+
+.form-control:focus, 
+.form-select:focus {
+    background-color: rgba(255, 255, 255, 0.2) !important;
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.3) !important;
+    box-shadow: 0 0 0 0.25rem rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Make sure placeholders are visible */
+::placeholder {
+    color: rgba(255, 255, 255, 0.6) !important;
+    opacity: 1;
+}
+
+/* Style for cards to be semi-transparent */
+.card, .modal-content, .dropdown-menu {
+    background-color: rgba(0, 0, 0, 0.7) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Make sure tables are readable */
+.table, 
+.table th, 
+.table td {
+    color: #ffffff !important;
+    background-color: transparent !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Style for buttons to be visible */
+.btn {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    color: #ffffff !important;
+    transition: all 0.3s ease;
+}
+
+.btn:hover, .btn:focus {
+    background-color: rgba(255, 255, 255, 0.2) !important;
+    color: #ffffff !important;
+    transform: translateY(-2px);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Ensure all text is white */
+body, h1, h2, h3, h4, h5, h6, p, span, div, label, a, li, td, th, .text-muted, .text-dark {
+    color: #ffffff !important;
+    text-shadow: none;
+}
+
+/* Remove all borders and backgrounds */
+.container, .container-fluid, .row, .col, [class*='col-'], .card, .card-body, .card-header, .card-footer, 
+.table, .table th, .table td, .table thead th, .table-bordered, .table-bordered th, .table-bordered td,
+.solution-card, .feature-card, .tool-card, .integration-flow, .success-metrics {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Remove background from all sections */
+section, .section, .hero-section, .features-section, .quick-tools-section, .beautiful-features-section {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* Full width containers */
+.container, .container-fluid {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* Make sure hero section is full viewport */
+.hero-section {
+    min-height: 100vh;
+    width: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Remove any remaining borders and shadows */
+.card, .card-body, .card-header, .card-footer {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Make sure all text is visible */
+body, .card, .card-body, .card-text, .card-title {
+    color: #ffffff !important;
+}
+
+/* Remove any remaining background colors */
+.bg-light, .bg-white, .bg-light-gray, .bg-light-grey {
+    background: transparent !important;
+}
+
+/* Make sure all links are visible */
+a, a:hover, a:focus, a:active {
+    color: #ffffff !important;
+    text-decoration: none;
+}
+
+/* Remove any remaining borders */
+.border, .border-top, .border-bottom, .border-left, .border-right, 
+[class*='border-'], [class*='rounded'], [class*='shadow'] {
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Links styling with pink accent */
+.crop-page a {
+    color: #FF8989 !important;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.crop-page a:hover {
+    color: rgba(255, 137, 137, 0.8) !important;
+    text-decoration: underline;
+}
+
+/* Footer links with pink accent */
+.crop-page .footer-links a {
+    color: #FF8989 !important;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.crop-page .footer-links a:hover {
+    color: rgba(255, 137, 137, 0.8) !important;
+    text-decoration: underline;
+}
+
+.crop-page .social-link:hover {
+    background: #FF8989 !important;
+    transform: translateY(-2px);
+}
+
+/* Special accent text */
+.crop-page .text-accent,
+.crop-page .accent-text {
+    color: #FF8989 !important;
+    font-weight: 600;
+}
+
+/* Cards with Pastel Backgrounds */
+.card {
+    background: transparent !important;
+    border-radius: 0;
+    padding: 15px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: visible;
+    border: none !important;
+}
+
+/* Different pastel colors for each page */
+.home-page .card {
+    background-color: #ffd6e7 !important; /* Light pink */
+}
+
+/* Home Page Styles */
+.home-page {
+    background-color: #f8f9fa;
+}
+
+/* Ultra Thin Navigation Bar */
+.navbar-ultra-compact {
+    min-height: 40px !important;
+    padding: 0 !important;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2) !important;
+}
+
+.navbar-ultra-compact .container-fluid {
+    padding: 0 10px !important;
+}
+
+.navbar-ultra-compact .navbar-brand {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #000000 !important;
+    padding: 0.25rem 0;
+    margin-right: 1rem;
+    transition: all 0.3s ease;
+    height: 40px !important;
+    display: flex !important;
+    align-items: center !important;
+    letter-spacing: 0.3px !important;
+}
+
+.navbar-ultra-compact .navbar-brand:hover {
+    color: #000000 !important;
+    transform: translateY(-1px);
+    text-decoration: none;
+}
+
+.navbar-brand .brand-icon {
+    margin-right: 0.4rem !important;
+    color: #f4fdf4 !important;
+    font-size: 1.3rem !important;
+}
+
+.navbar-ultra-compact .nav-link {
+    color: rgba(255, 255, 255, 0.92) !important;
+    font-size: 0.88rem !important;
+    font-weight: 450 !important;
+    padding: 0 14px !important;
+    margin: 0 2px !important;
+    height: 40px !important;
+    line-height: 40px !important;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    text-transform: none !important;
+    letter-spacing: 0.2px !important;
+    white-space: nowrap !important;
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+}
+
+.navbar-ultra-compact .nav-link::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: #f4f6f4;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s ease;
+}
+
+.navbar-ultra-compact .nav-link:hover::before {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+.nav-link i {
+    margin-right: 0.25rem !important;
+    font-size: 0.9rem !important;
+}
+
+.navbar-ultra-compact .nav-link:hover,
+.navbar-ultra-compact .nav-link:focus {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    opacity: 1 !important;
+    transform: translateY(-1px);
+}
+
+.navbar-ultra-compact .nav-link.active {
+    color: #ffffff !important;
+    font-weight: 500 !important;
+    background: rgba(76, 175, 80, 0.25) !important;
+    opacity: 1 !important;
+    position: relative;
+}
+
+.navbar-ultra-compact .nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: #f0f6f1;
+    animation: activeLink 0.4s ease-out;
+}
+
+@keyframes activeLink {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+.nav-link.active:after {
+    content: '' !important;
+    position: absolute !important;
+    bottom: 0 !important;
+    left: 0.8rem !important;
+    right: 0.8rem !important;
+    height: 2px !important;
+    background: #e1e6e1 !important;
+    border-radius: 2px !important;
+}
+
+/* Mobile Menu Toggle */
+.navbar-ultra-compact .navbar-toggler {
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    padding: 0.15rem 0.35rem !important;
+    margin: 2px 5px 2px 0 !important;
+    height: 26px !important;
+    width: 26px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 0.8rem !important;
+    line-height: 1;
+    color: #ffffff !important;
+}
+
+.navbar-toggler:focus {
+    box-shadow: 0 0 0 0.15rem rgba(76, 175, 80, 0.25) !important;
+}
+
+.navbar-toggler-icon {
+    width: 1.2em !important;
+    height: 1.2em !important;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.9%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+}
+
+/* Mobile Menu */
+@media (max-width: 991.98px) {
+    .navbar-ultra-compact .navbar-collapse {
+        background: rgba(0, 0, 0, 0.97) !important;
+        border-radius: 0 0 4px 4px !important;
+        padding: 5px 0 !important;
+        margin-top: 0 !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        border-top: none !important;
+    }
+    
+    .navbar-ultra-compact .nav-link {
+        padding: 0 18px !important;
+        margin: 2px 0 !important;
+        height: 40px !important;
+        line-height: 40px !important;
+        font-size: 0.92rem !important;
+        border-left: 3px solid transparent !important;
+        border-radius: 0 !important;
+    }
+    
+    .navbar-ultra-compact .nav-link.active {
+        border-left: 2px solid #fcfffc !important;
+        background: rgba(76, 175, 80, 0.2) !important;
+    }
+    
+    .nav-link {
+        padding: 0.6rem 1rem;
+        margin: 0.2rem 0;
+    }
+    
+    .nav-link.active {
+        border-left: 3px solid #e9f0ec;
+        border-bottom: none;
+        border-radius: 0 4px 4px 0;
+    }
+}
+
+/* Navigation Links */
+.navbar-ultra-compact .navbar-nav .nav-link {
+    color: #000000 !important;
+    font-size: 0.9rem;
+    padding: 0.4rem 0.8rem;
+    margin: 0 0.1rem;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    font-weight: 500;
+}
+
+/* Hover Effect */
+.navbar-ultra-compact .nav-link:hover {
+    color: #000000 !important;
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 5px;
+    transform: translateY(-1px);
+    text-decoration: none;
+}
+
+/* Active Link */
+.home-page .nav-link.active {
+    color: #ffffff !important;
+    font-weight: 600;
+    border-bottom: 3px solid #4CAF50;
+    padding-bottom: 12px;
+    background: none;
+}
+
+/* Remove default navbar toggler border */
+.home-page .navbar-toggler {
+    border: none;
+    padding: 8px;
+}
+
+/* Toggler icon color */
+.home-page .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%280, 0, 0, 0.55%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* Navbar container */
+.home-page .container-fluid {
+    padding: 0;
+}
+
+/* Navbar brand */
+.home-page .navbar-brand {
+    font-weight: 700;
+    color: #ffffff !important;
+    font-size: 1.5rem;
+    padding: 15px 20px;
+}
+
+/* Navbar collapse */
+.home-page .navbar-collapse {
+    justify-content: flex-end;
+}
+
+/* Crop page card with pink accent background */
+.crop-page .card {
+    background: linear-gradient(135deg, rgba(255, 137, 137, 0.08), rgba(248, 237, 140, 0.12)) !important;
+    border: 2px solid rgba(255, 137, 137, 0.2) !important;
+    box-shadow: 0 8px 25px rgba(255, 137, 137, 0.15);
+}
+
+/* Crop page form fields with compact table styling */
+.crop-page .mb-3 {
+    background: linear-gradient(135deg, rgba(147, 233, 80, 0.08), rgba(248, 237, 140, 0.06));
+    border: 1px solid rgba(96, 231, 69, 0.2);
+    border-radius: 6px;
+    padding: 8px;
+    margin-bottom: 8px !important;
+    transition: all 0.3s ease;
+}
+
+.crop-page .mb-3:hover {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.1));
+    border-color: rgba(255, 255, 255, 0.4);
+    transform: translateX(3px);
+    color: #ffffff !important;
+}
+
+/* Crop page form sections with compact table-like styling */
+.crop-page .col-md-6 {
+    background: linear-gradient(135deg, rgba(147, 233, 80, 0.15), rgba(248, 237, 140, 0.12));
+    border: 1px solid rgba(96, 231, 69, 0.3);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 8px;
+    box-shadow: 0 2px 8px rgba(147, 233, 80, 0.2);
+}
+
+.crop-page .col-md-6:hover {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.15));
+    border-color: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 4px 12px rgba(255, 255, 255, 0.3);
+    transform: translateY(-1px);
+    color: #ffffff !important;
+}
+
+/* Compact form labels */
+.crop-page .form-label {
+    background: linear-gradient(135deg, rgba(96, 231, 69, 0.2), rgba(147, 233, 80, 0.15));
+    color: #000000 !important;
+    padding: 4px 10px;
+    font-weight: 600;
+    border-radius: 12px;
+    font-weight: 600;
+    border: 1px solid rgba(96, 231, 69, 0.3);
+    display: inline-block;
+    margin-bottom: 6px;
+    font-size: 0.8rem !important;
+}
+
+/* Crop page button section with green accent */
+.crop-page .btn-section {
+    background: linear-gradient(135deg, rgba(147, 233, 80, 0.08), rgba(248, 237, 140, 0.1));
+    padding: 12px;
+    border-radius: 8px;
+    margin: 12px 0;
+    border: 1px solid rgba(96, 231, 69, 0.2);
+}
+
+/* Irrigation Guidance Page Styling */
+.irrigation-page {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, rgba(168, 251, 211, 0.1), rgba(79, 183, 179, 0.05)) !important;
+    color: #2c3e50;
+}
+
+.irrigation-page h2 {
+    background: linear-gradient(135deg, rgba(168, 251, 211, 0.8), rgba(79, 183, 179, 0.6));
+    color: #31326F !important;
+    padding: 10px 15px;
+    border-radius: 15px;
+    font-weight: 700;
+    border: 2px solid rgba(99, 122, 185, 0.4);
+    display: inline-block;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(49, 50, 111, 0.3);
+    font-size: 1.8rem !important;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.3);
+}
+
+.irrigation-page .form-label {
+    background: linear-gradient(135deg, rgba(99, 122, 185, 0.2), rgba(79, 183, 179, 0.15));
+    color: #31326F !important;
+    padding: 4px 10px;
+    border-radius: 10px;
+    font-weight: 600;
+    border: 1px solid rgba(99, 122, 185, 0.3);
+    display: inline-block;
+    margin-bottom: 6px;
+    font-size: 0.9rem !important;
+    box-shadow: 0 1px 4px rgba(49, 50, 111, 0.2);
+}
+
+.irrigation-page .form-control,
+.irrigation-page .form-select {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(168, 251, 211, 0.1)) !important;
+    border: 1px solid rgba(79, 183, 179, 0.3) !important;
+    border-radius: 6px;
+    padding: 6px 10px !important;
+    transition: all 0.3s ease;
+    font-size: 0.9rem !important;
+    color: #31326F !important;
+}
+
+.irrigation-page .form-control:focus,
+.irrigation-page .form-select:focus {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(168, 251, 211, 0.15)) !important;
+    border-color: rgba(99, 122, 185, 0.6) !important;
+    box-shadow: 0 0 0 0.2rem rgba(79, 183, 179, 0.25) !important;
+    transform: scale(1.01);
+}
+
+.irrigation-page .container {
+    background: linear-gradient(135deg, rgba(168, 251, 211, 0.05), rgba(79, 183, 179, 0.03));
+    padding: 12px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(49, 50, 111, 0.1);
+    border: 1px solid rgba(99, 122, 185, 0.15);
+}
+
+.irrigation-page .row {
+    background: linear-gradient(135deg, rgba(168, 251, 211, 0.06), rgba(79, 183, 179, 0.04));
+    border-radius: 8px;
+    padding: 10px;
+    margin: 6px 0;
+    border: 1px solid rgba(99, 122, 185, 0.15);
+    box-shadow: 0 1px 6px rgba(49, 50, 111, 0.1);
+}
+
+.irrigation-page .card {
+    background: linear-gradient(135deg, rgba(168, 251, 211, 0.15), rgba(79, 183, 179, 0.1)) !important;
+    border: 1px solid rgba(99, 122, 185, 0.3) !important;
+    box-shadow: 0 4px 15px rgba(49, 50, 111, 0.2);
+    border-radius: 8px;
+    padding: 12px;
+}
+
+.irrigation-page .btn-primary {
+    background: linear-gradient(135deg, rgba(99, 122, 185, 0.9), rgba(79, 183, 179, 0.8)) !important;
+    border-color: rgba(99, 122, 185, 0.6) !important;
+    color: #ffffff !important;
+    font-weight: 700;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    padding: 10px 20px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(49, 50, 111, 0.3);
+    font-size: 0.9rem !important;
+}
+
+.irrigation-page .btn-primary:hover {
+    background: linear-gradient(135deg, rgba(99, 122, 185, 1), rgba(79, 183, 179, 0.9)) !important;
+    border-color: rgba(99, 122, 185, 0.8) !important;
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 8px 25px rgba(49, 50, 111, 0.4) !important;
+    color: #ffffff !important;
+}
+
+.irrigation-page .col-md-6 {
+    background: linear-gradient(135deg, rgba(168, 251, 211, 0.12), rgba(79, 183, 179, 0.08));
+    border: 1px solid rgba(99, 122, 185, 0.2);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 8px;
+    box-shadow: 0 2px 8px rgba(49, 50, 111, 0.2);
+}
+
+.irrigation-page .col-md-6:hover {
+    background: linear-gradient(135deg, rgba(168, 251, 211, 0.18), rgba(79, 183, 179, 0.12));
+    border-color: rgba(99, 122, 185, 0.4);
+    box-shadow: 0 4px 12px rgba(49, 50, 111, 0.3);
+    transform: translateY(-1px);
+}
+
+.irrigation-page .mb-3 {
+    background: linear-gradient(135deg, rgba(168, 251, 211, 0.08), rgba(79, 183, 179, 0.06));
+    border: 1px solid rgba(99, 122, 185, 0.2);
+    border-radius: 6px;
+    padding: 8px;
+    margin-bottom: 8px !important;
+    transition: all 0.3s ease;
+}
+
+.irrigation-page .mb-3:hover {
+    background: linear-gradient(135deg, rgba(168, 251, 211, 0.12), rgba(79, 183, 179, 0.1));
+    border-color: rgba(99, 122, 185, 0.4);
+    transform: translateX(3px);
+}
+
+.irrigation-page .container {
+    background: linear-gradient(135deg, rgba(168, 251, 211, 0.05), rgba(79, 183, 179, 0.03));
+    padding: 12px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(49, 50, 111, 0.1);
+    border: 1px solid rgba(99, 122, 185, 0.15);
+}
+
+.irrigation-page .row {
+    background: linear-gradient(135deg, rgba(168, 251, 211, 0.06), rgba(79, 183, 179, 0.04));
+    border-radius: 8px;
+    padding: 10px;
+    margin: 6px 0;
+    border: 1px solid rgba(99, 122, 185, 0.15);
+    box-shadow: 0 1px 6px rgba(49, 50, 111, 0.1);
+}
+
+.irrigation-page #irrigationResult {
+    background: linear-gradient(135deg, rgba(168, 251, 211, 0.15), rgba(79, 183, 179, 0.1)) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 2px solid rgba(99, 122, 185, 0.4) !important;
+    border-radius: 8px;
+    padding: 12px;
+    margin: 10px 0;
+    border-left: 3px solid rgba(99, 122, 185, 0.8) !important;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 4px 15px rgba(49, 50, 111, 0.3) !important;
+    color: #31326F;
+    font-size: 0.85rem !important;
+}
+
+.irrigation-page .alert {
+    background: linear-gradient(135deg, rgba(168, 251, 211, 0.15), rgba(79, 183, 179, 0.1)) !important;
+    border: 1px solid rgba(99, 122, 185, 0.3);
+    color: #31326F !important;
+    border-left: 4px solid rgba(99, 122, 185, 0.8);
+}
+
+.irrigation-page .alert-success {
+    background: linear-gradient(135deg, rgba(168, 251, 211, 0.2), rgba(79, 183, 179, 0.15)) !important;
+    border-color: rgba(99, 122, 185, 0.4);
+    color: #31326F !important;
+}
+
+.irrigation-page .alert-info {
+    background: linear-gradient(135deg, rgba(79, 183, 179, 0.15), rgba(168, 251, 211, 0.1)) !important;
+    border-color: rgba(99, 122, 185, 0.3);
+    color: #31326F !important;
+}
+
+.irrigation-page .alert-warning {
+    background: linear-gradient(135deg, rgba(99, 122, 185, 0.15), rgba(79, 183, 179, 0.1)) !important;
+    border-color: rgba(99, 122, 185, 0.3);
+    color: #31326F !important;
+}
+
+.irrigation-page .badge {
+    background: linear-gradient(135deg, rgba(99, 122, 185, 0.8), rgba(79, 183, 179, 0.6)) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(99, 122, 185, 0.4);
+}
+
+/* Placeholder text styling */
+.irrigation-page .form-control::placeholder,
+.irrigation-page .form-select::placeholder {
+    color: rgba(49, 50, 111, 0.6) !important;
+    opacity: 1;
+    font-weight: 400;
+}
+
+/* Mobile responsive for irrigation page */
+@media (max-width: 768px) {
+    .irrigation-page h2 {
+        font-size: 1.5rem !important;
+        padding: 8px 12px;
+    }
+
+    .irrigation-page .form-label {
+        font-size: 0.8rem !important;
+        padding: 3px 8px;
+        margin-bottom: 4px;
+    }
+
+    .irrigation-page .form-control,
+    .irrigation-page .form-select {
+        font-size: 0.8rem !important;
+        padding: 4px 8px !important;
+    }
+
+    .irrigation-page .btn-primary {
+        font-size: 0.8rem !important;
+        padding: 8px 16px !important;
+    }
+
+    .irrigation-page .col-md-6 {
+        padding: 8px;
+        margin-bottom: 6px;
+    }
+
+    .irrigation-page .mb-3 {
+        padding: 6px;
+        margin-bottom: 6px !important;
+    }
+
+    .irrigation-page .container {
+        padding: 8px;
+    }
+
+    .irrigation-page .row {
+        padding: 6px;
+        margin: 4px 0;
+    }
+
+    .irrigation-page .card {
+        padding: 8px;
+    }
+
+    .irrigation-page #irrigationResult {
+        padding: 10px;
+        margin: 8px 0;
+        font-size: 0.8rem !important;
+    }
+}
+
+/* Pesticide Suggestion Page Styling */
+.pesticide-page {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, rgba(191, 9, 47, 0.1), rgba(19, 36, 64, 0.05)) !important;
+    color: #132440;
+}
+
+.pesticide-page h2 {
+    background: linear-gradient(135deg, rgba(235, 197, 205, 0.948), rgba(22, 71, 106, 0.6));
+    color: #ffffff !important;
+    padding: 10px 15px;
+    border-radius: 15px;
+    font-weight: 700;
+    border: 2px solid rgba(59, 151, 151, 0.4);
+    display: inline-block;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(19, 36, 64, 0.3);
+    font-size: 1.8rem !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.pesticide-page .form-label {
+    background: linear-gradient(135deg, rgba(22, 71, 106, 0.2), rgba(59, 151, 151, 0.15));
+    color: #132440 !important;
+    padding: 4px 10px;
+    border-radius: 10px;
+    font-weight: 600;
+    border: 1px solid rgba(22, 71, 106, 0.3);
+    display: inline-block;
+    margin-bottom: 6px;
+    font-size: 0.9rem !important;
+    box-shadow: 0 1px 4px rgba(19, 36, 64, 0.2);
+}
+
+.pesticide-page .form-control,
+.pesticide-page .form-select {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(191, 9, 47, 0.1)) !important;
+    border: 1px solid rgba(59, 151, 151, 0.3) !important;
+    border-radius: 6px;
+    padding: 6px 10px !important;
+    transition: all 0.3s ease;
+    font-size: 0.9rem !important;
+    color: #132440 !important;
+}
+
+.pesticide-page .form-control:focus,
+.pesticide-page .form-select:focus {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(191, 9, 47, 0.15)) !important;
+    border-color: rgba(22, 71, 106, 0.6) !important;
+    box-shadow: 0 0 0 0.2rem rgba(59, 151, 151, 0.25) !important;
+    transform: scale(1.01);
+}
+
+.pesticide-page .btn-warning {
+    background: linear-gradient(135deg, rgba(22, 71, 106, 0.9), rgba(59, 151, 151, 0.8)) !important;
+    border-color: rgba(22, 71, 106, 0.6) !important;
+    color: #ffffff !important;
+    font-weight: 700;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    padding: 10px 20px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(19, 36, 64, 0.3);
+    font-size: 0.9rem !important;
+}
+
+.pesticide-page .btn-warning:hover {
+    background: linear-gradient(135deg, rgba(22, 71, 106, 1), rgba(59, 151, 151, 0.9)) !important;
+    border-color: rgba(22, 71, 106, 0.8) !important;
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 8px 25px rgba(19, 36, 64, 0.4) !important;
+    color: #ffffff !important;
+}
+
+.pesticide-page .col-md-6 {
+    background: linear-gradient(135deg, rgba(191, 9, 47, 0.12), rgba(59, 151, 151, 0.08));
+    border: 1px solid rgba(22, 71, 106, 0.2);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 8px;
+    box-shadow: 0 2px 8px rgba(19, 36, 64, 0.2);
+}
+
+.pesticide-page .col-md-6:hover {
+    background: linear-gradient(135deg, rgba(191, 9, 47, 0.18), rgba(59, 151, 151, 0.12));
+    border-color: rgba(22, 71, 106, 0.4);
+    box-shadow: 0 4px 12px rgba(19, 36, 64, 0.3);
+    transform: translateY(-1px);
+}
+
+.pesticide-page .mb-3 {
+    background: linear-gradient(135deg, rgba(191, 9, 47, 0.08), rgba(59, 151, 151, 0.06));
+    border: 1px solid rgba(22, 71, 106, 0.2);
+    border-radius: 6px;
+    padding: 8px;
+    margin-bottom: 8px !important;
+    transition: all 0.3s ease;
+}
+
+.pesticide-page .mb-3:hover {
+    background: linear-gradient(135deg, rgba(191, 9, 47, 0.12), rgba(59, 151, 151, 0.1));
+    border-color: rgba(22, 71, 106, 0.4);
+    transform: translateX(3px);
+}
+
+.pesticide-page .container {
+    background: linear-gradient(135deg, rgba(191, 9, 47, 0.05), rgba(59, 151, 151, 0.03));
+    padding: 12px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(19, 36, 64, 0.1);
+    border: 1px solid rgba(22, 71, 106, 0.15);
+}
+
+.pesticide-page .row {
+    background: linear-gradient(135deg, rgba(191, 9, 47, 0.06), rgba(59, 151, 151, 0.04));
+    border-radius: 8px;
+    padding: 10px;
+    margin: 6px 0;
+    border: 1px solid rgba(22, 71, 106, 0.15);
+    box-shadow: 0 1px 6px rgba(19, 36, 64, 0.1);
+}
+
+.pesticide-page .card {
+    background: linear-gradient(135deg, rgba(191, 9, 47, 0.15), rgba(59, 151, 151, 0.1)) !important;
+    border: 1px solid rgba(22, 71, 106, 0.3) !important;
+    box-shadow: 0 4px 15px rgba(19, 36, 64, 0.2);
+    border-radius: 8px;
+    padding: 12px;
+}
+
+.pesticide-page #pesticideResult {
+    background: linear-gradient(135deg, rgba(191, 9, 47, 0.15), rgba(59, 151, 151, 0.1)) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 2px solid rgba(22, 71, 106, 0.4) !important;
+    border-radius: 8px;
+    padding: 12px;
+    margin: 10px 0;
+    border-left: 3px solid rgba(22, 71, 106, 0.8) !important;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 4px 15px rgba(19, 36, 64, 0.3) !important;
+    color: #132440;
+    font-size: 0.85rem !important;
+}
+
+.pesticide-page .alert {
+    background: linear-gradient(135deg, rgba(191, 9, 47, 0.15), rgba(59, 151, 151, 0.1)) !important;
+    border: 1px solid rgba(22, 71, 106, 0.3);
+    color: #132440 !important;
+    border-left: 4px solid rgba(22, 71, 106, 0.8);
+}
+
+.pesticide-page .alert-success {
+    background: linear-gradient(135deg, rgba(191, 9, 47, 0.2), rgba(59, 151, 151, 0.15)) !important;
+    border-color: rgba(22, 71, 106, 0.4);
+    color: #132440 !important;
+}
+
+.pesticide-page .alert-info {
+    background: linear-gradient(135deg, rgba(59, 151, 151, 0.15), rgba(191, 9, 47, 0.1)) !important;
+    border-color: rgba(22, 71, 106, 0.3);
+    color: #132440 !important;
+}
+
+.pesticide-page .alert-warning {
+    background: linear-gradient(135deg, rgba(22, 71, 106, 0.15), rgba(59, 151, 151, 0.1)) !important;
+    border-color: rgba(22, 71, 106, 0.3);
+    color: #132440 !important;
+}
+
+.pesticide-page .badge {
+    background: linear-gradient(135deg, rgba(22, 71, 106, 0.8), rgba(59, 151, 151, 0.6)) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(22, 71, 106, 0.4);
+}
+
+.pesticide-page .guided-field {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(191, 9, 47, 0.05)) !important;
+    border: 2px solid rgba(59, 151, 151, 0.2) !important;
+}
+
+.pesticide-page .guided-field:hover {
+    box-shadow: 0 0 0 2px rgba(22, 71, 106, 0.5);
+    border-color: rgba(22, 71, 106, 0.3);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 1), rgba(191, 9, 47, 0.08)) !important;
+}
+
+/* Placeholder text styling */
+.pesticide-page .form-control::placeholder,
+.pesticide-page .form-select::placeholder {
+    color: rgba(19, 36, 64, 0.6) !important;
+    opacity: 1;
+    font-weight: 400;
+}
+
+/* Mobile responsive for pesticide page */
+@media (max-width: 768px) {
+    .pesticide-page h2 {
+        font-size: 1.5rem !important;
+        padding: 8px 12px;
+    }
+
+    .pesticide-page .form-label {
+        font-size: 0.8rem !important;
+        padding: 3px 8px;
+        margin-bottom: 4px;
+    }
+
+    .pesticide-page .form-control,
+    .pesticide-page .form-select {
+        font-size: 0.8rem !important;
+        padding: 4px 8px !important;
+    }
+
+    .pesticide-page .btn-warning {
+        font-size: 0.8rem !important;
+        padding: 8px 16px !important;
+    }
+
+    .pesticide-page .col-md-6 {
+        padding: 8px;
+        margin-bottom: 6px;
+    }
+
+    .pesticide-page .mb-3 {
+        padding: 6px;
+        margin-bottom: 6px !important;
+    }
+
+    .pesticide-page .container {
+        padding: 8px;
+    }
+
+    .pesticide-page .row {
+        padding: 6px;
+        margin: 4px 0;
+    }
+
+    .pesticide-page .card {
+        padding: 8px;
+    }
+
+    .pesticide-page #pesticideResult {
+        padding: 10px;
+        margin: 8px 0;
+        font-size: 0.8rem !important;
+    }
+}
+
+/* Crop Profitability Page Styling */
+.profitability-page {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, rgba(241, 186, 136, 0.1), rgba(233, 245, 190, 0.05)) !important;
+    color: #03A791;
+}
+
+.profitability-page h2 {
+    background: linear-gradient(135deg, rgba(241, 186, 136, 0.8), rgba(129, 231, 175, 0.6));
+    color: #03A791 !important;
+    padding: 15px 25px;
+    border-radius: 20px;
+    font-weight: 700;
+    border: 3px solid rgba(3, 167, 145, 0.4);
+    display: inline-block;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(3, 167, 145, 0.3);
+    font-size: 2.2rem !important;
+    text-shadow: 0 2px 4px rgba(255, 255, 255, 0.3);
+}
+
+.profitability-page .form-label {
+    background: linear-gradient(135deg, rgba(129, 231, 175, 0.2), rgba(3, 167, 145, 0.15));
+    color: #03A791 !important;
+    padding: 8px 15px;
+    border-radius: 15px;
+    font-weight: 600;
+    border: 2px solid rgba(129, 231, 175, 0.3);
+    display: inline-block;
+    margin-bottom: 10px;
+    font-size: 1rem !important;
+    box-shadow: 0 2px 8px rgba(3, 167, 145, 0.2);
+}
+
+.profitability-page .form-control,
+.profitability-page .form-select {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(241, 186, 136, 0.1)) !important;
+    border: 2px solid rgba(3, 167, 145, 0.3) !important;
+    border-radius: 10px;
+    padding: 12px 15px;
+    transition: all 0.3s ease;
+    font-size: 1rem !important;
+    color: #03A791 !important;
+}
+
+.profitability-page .form-control:focus,
+.profitability-page .form-select:focus {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(241, 186, 136, 0.15)) !important;
+    border-color: rgba(129, 231, 175, 0.6) !important;
+    box-shadow: 0 0 0 0.25rem rgba(3, 167, 145, 0.25) !important;
+    transform: scale(1.02);
+}
+
+.profitability-page .btn-success {
+    background: linear-gradient(135deg, rgba(129, 231, 175, 0.9), rgba(3, 167, 145, 0.8)) !important;
+    border-color: rgba(129, 231, 175, 0.6) !important;
+    color: #ffffff !important;
+    font-weight: 700;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    padding: 14px 30px;
+    border-radius: 25px;
+    box-shadow: 0 6px 20px rgba(3, 167, 145, 0.3);
+}
+
+.profitability-page .btn-success:hover {
+    background: linear-gradient(135deg, rgba(129, 231, 175, 1), rgba(3, 167, 145, 0.9)) !important;
+    border-color: rgba(129, 231, 175, 0.8) !important;
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 10px 30px rgba(3, 167, 145, 0.4) !important;
+    color: #ffffff !important;
+}
+
+.profitability-page .col-md-6 {
+    background: linear-gradient(135deg, rgba(241, 186, 136, 0.12), rgba(3, 167, 145, 0.08));
+    border: 2px solid rgba(129, 231, 175, 0.2);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 15px rgba(3, 167, 145, 0.2);
+}
+
+.profitability-page .col-md-6:hover {
+    background: linear-gradient(135deg, rgba(241, 186, 136, 0.18), rgba(3, 167, 145, 0.12));
+    border-color: rgba(129, 231, 175, 0.4);
+    box-shadow: 0 6px 20px rgba(3, 167, 145, 0.3);
+    transform: translateY(-2px);
+}
+
+.profitability-page .mb-3 {
+    background: linear-gradient(135deg, rgba(241, 186, 136, 0.08), rgba(3, 167, 145, 0.06));
+    border: 1px solid rgba(129, 231, 175, 0.2);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 12px !important;
+    transition: all 0.3s ease;
+}
+
+.profitability-page .mb-3:hover {
+    background: linear-gradient(135deg, rgba(241, 186, 136, 0.12), rgba(3, 167, 145, 0.1));
+    border-color: rgba(129, 231, 175, 0.4);
+    transform: translateX(5px);
+}
+
+.profitability-page .container {
+    background: linear-gradient(135deg, rgba(241, 186, 136, 0.05), rgba(3, 167, 145, 0.03));
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(3, 167, 145, 0.1);
+    border: 1px solid rgba(129, 231, 175, 0.15);
+}
+
+.profitability-page .row {
+    background: linear-gradient(135deg, rgba(241, 186, 136, 0.06), rgba(3, 167, 145, 0.04));
+    border-radius: 12px;
+    padding: 15px;
+    margin: 10px 0;
+    border: 1px solid rgba(129, 231, 175, 0.15);
+    box-shadow: 0 2px 10px rgba(3, 167, 145, 0.1);
+}
+
+.profitability-page #profitabilityResult {
+    background: linear-gradient(135deg, rgba(241, 186, 136, 0.15), rgba(3, 167, 145, 0.1)) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 3px solid rgba(129, 231, 175, 0.4) !important;
+    border-radius: 15px;
+    padding: 25px;
+    margin: 20px 0;
+    border-left: 5px solid rgba(129, 231, 175, 0.8) !important;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 8px 25px rgba(3, 167, 145, 0.3) !important;
+    color: #03A791;
+}
+
+.profitability-page .alert {
+    background: linear-gradient(135deg, rgba(241, 186, 136, 0.15), rgba(3, 167, 145, 0.1)) !important;
+    border: 1px solid rgba(129, 231, 175, 0.3);
+    color: #03A791 !important;
+    border-left: 4px solid rgba(129, 231, 175, 0.8);
+}
+
+.profitability-page .alert-success {
+    background: linear-gradient(135deg, rgba(241, 186, 136, 0.2), rgba(3, 167, 145, 0.15)) !important;
+    border-color: rgba(129, 231, 175, 0.4);
+    color: #03A791 !important;
+}
+
+.profitability-page .alert-info {
+    background: linear-gradient(135deg, rgba(3, 167, 145, 0.15), rgba(241, 186, 136, 0.1)) !important;
+    border-color: rgba(129, 231, 175, 0.3);
+    color: #03A791 !important;
+}
+
+.profitability-page .alert-warning {
+    background: linear-gradient(135deg, rgba(129, 231, 175, 0.15), rgba(3, 167, 145, 0.1)) !important;
+    border-color: rgba(129, 231, 175, 0.3);
+    color: #03A791 !important;
+}
+
+.profitability-page .badge {
+    background: linear-gradient(135deg, rgba(129, 231, 175, 0.8), rgba(3, 167, 145, 0.6)) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(129, 231, 175, 0.4);
+}
+
+.profitability-page .guided-field {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(241, 186, 136, 0.05)) !important;
+    border: 2px solid rgba(3, 167, 145, 0.2) !important;
+}
+
+.profitability-page .guided-field:hover {
+    box-shadow: 0 0 0 2px rgba(129, 231, 175, 0.5);
+    border-color: rgba(129, 231, 175, 0.3);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 1), rgba(241, 186, 136, 0.08)) !important;
+}
+
+/* Placeholder text styling */
+.profitability-page .form-control::placeholder,
+.profitability-page .form-select::placeholder {
+    color: rgba(3, 167, 145, 0.6) !important;
+    opacity: 1;
+    font-weight: 400;
+}
+
+/* Mobile responsive for profitability page */
+@media (max-width: 768px) {
+    .profitability-page h2 {
+        font-size: 1.8rem !important;
+        padding: 12px 20px;
+    }
+
+    .profitability-page .form-label {
+        font-size: 0.9rem !important;
+        padding: 6px 12px;
+    }
+
+    .profitability-page .form-control,
+    .profitability-page .form-select {
+        font-size: 0.9rem !important;
+        padding: 10px 12px;
+    }
+
+    .profitability-page .btn-success {
+        font-size: 0.9rem !important;
+        padding: 12px 24px;
+    }
+
+    .profitability-page .col-md-6 {
+        padding: 15px;
+        margin-bottom: 10px;
+    }
+
+    .profitability-page .mb-3 {
+        padding: 12px;
+        margin-bottom: 10px !important;
+    }
+
+    .profitability-page #profitabilityResult {
+        padding: 20px;
+        margin: 15px 0;
+    }
+}
+
+/* Form elements */
+.form-control, .form-select, select, input, textarea {
+    color: #2c3e50 !important;
+    background: linear-gradient(135deg, rgba(248, 237, 140, 0.05), rgba(211, 230, 113, 0.1)) !important;
+    border: 1px solid rgba(137, 172, 70, 0.3) !important;
+}
+
+.form-control:focus, .form-select:focus, select:focus, input:focus, textarea:focus {
+    color: #2c3e50 !important;
+    background-color: rgba(248, 237, 140, 0.1) !important;
+    border-color: #89AC46 !important;
+    box-shadow: 0 0 0 0.25rem rgba(137, 172, 70, 0.25) !important;
+}
+
+/* Tables */
+table, th, td {
+    color: #000000 !important;
+    border-color: #ddd !important;
+}
+
+/* Buttons */
+.btn {
+    color: #000000 !important;
+    border: 1px solid #ccc;
+}
+
+.btn-primary {
+    background-color: #a5d8ff !important;
+    border-color: #74c0fc !important;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #89AC46, #D3E671) !important;
+    border-color: rgba(137, 172, 70, 0.8) !important;
+    color: #2c3e50 !important;
+}
+
+.btn-success:hover {
+    background: linear-gradient(135deg, #6b8c36, #b8c961) !important;
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 10px 35px rgba(137, 172, 70, 0.4);
+    color: #2c3e50 !important;
+}
+
+.btn-warning {
+    background-color: #ffd43b !important;
+    border-color: #fab005 !important;
+}
+
+/* Debug styles */
+body {
+    border: 2px solid rgb(240, 234, 234); /* Debug border */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* Removed background overlay for clean white background */
+
+@keyframes backgroundAnimation {
+    0% {
+        background-position: 0% 0%;
+    }
+    50% {
+        background-position: 100% 100%;
+    }
+    100% {
+        background-position: 0% 0%;
+    }
+}
+
+/* Background styling for all pages with crop.jpg */
+body:not(.home-page) {
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+                url('/static/images/crops.jpg') no-repeat center center fixed !important;
+    background-size: cover !important;
+    min-height: 100vh !important;
+}
+
+/* Make all tables transparent */
+table, .table, .card, .form-control, .form-select, select, input, textarea {
+    background: rgba(255, 255, 255, 0.1) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    color: #ffffff !important;
+}
+
+/* Full screen transparent tables */
+table, .table {
+    width: 100% !important;
+    max-width: 100% !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    color: #ffffff !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+}
+
+.table-responsive {
+    width: 100% !important;
+    max-width: 100% !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+}
+
+.table thead th {
+    background: rgba(255, 255, 255, 0.15) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3) !important;
+    padding: 15px 20px !important;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.3) !important;
+    position: sticky !important;
+    top: 0 !important;
+}
+
+.table tbody td {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: #ffffff !important;
+    padding: 15px 20px !important;
+    transition: all 0.3s ease !important;
+}
+
+.table tbody tr {
+    background: transparent !important;
+    border: none !important;
+}
+
+.table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+    transform: scale(1.01) !important;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2) !important;
+}
+
+.table tbody tr:hover td {
+    background: rgba(255, 255, 255, 0.15) !important;
+    border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Table badges and buttons */
+.table .badge {
+    background: rgba(255, 255, 255, 0.2) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    backdrop-filter: blur(5px) !important;
+    font-size: 0.8rem !important;
+    padding: 0.4em 0.8em !important;
+}
+
+.table .btn {
+    background: rgba(255, 255, 255, 0.2) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    color: #ffffff !important;
+    backdrop-filter: blur(5px) !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3) !important;
+    padding: 0.5rem 1rem !important;
+    border-radius: 20px !important;
+    font-size: 0.85rem !important;
+    transition: all 0.3s ease !important;
+}
+
+.table .btn:hover {
+    background: rgba(255, 255, 255, 0.3) !important;
+    border-color: rgba(255, 255, 255, 0.5) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+    color: #ffffff !important;
+}
+
+/* Government Schemes specific table styling */
+.schemes-page .table-responsive {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    margin: 0 calc(-50vw + 50%) !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    overflow-x: auto !important;
+}
+
+.schemes-page table {
+    min-width: 1200px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    color: #ffffff !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+}
+
+.schemes-page .table thead th {
+    background: rgba(255, 255, 255, 0.15) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3) !important;
+    padding: 15px 20px !important;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.3) !important;
+    position: sticky !important;
+    top: 0 !important;
+    white-space: nowrap !important;
+}
+
+.schemes-page .table tbody td {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: #ffffff !important;
+    padding: 15px 20px !important;
+    transition: all 0.3s ease !important;
+}
+
+.schemes-page .table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+    transform: scale(1.01) !important;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2) !important;
+}
+
+.schemes-page .table tbody tr:hover td {
+    background: rgba(255, 255, 255, 0.15) !important;
+    border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+.schemes-page .table .btn {
+    background: rgba(255, 255, 255, 0.2) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    color: #ffffff !important;
+    backdrop-filter: blur(5px) !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3) !important;
+    padding: 0.5rem 1rem !important;
+    border-radius: 20px !important;
+    font-size: 0.85rem !important;
+    transition: all 0.3s ease !important;
+    white-space: nowrap !important;
+    display: inline-block !important;
+    min-width: 120px !important;
+}
+
+.schemes-page .table .btn:hover {
+    background: rgba(255, 255, 255, 0.3) !important;
+    border-color: rgba(255, 255, 255, 0.5) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+    color: #ffffff !important;
+}
+
+.schemes-page .badge {
+    background: rgba(255, 255, 255, 0.2) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    backdrop-filter: blur(5px) !important;
+    font-size: 0.8rem !important;
+    padding: 0.4em 0.8em !important;
+    white-space: nowrap !important;
+}
+
+/* Ensure the Action column is always visible */
+.schemes-page .table th:last-child,
+.schemes-page .table td:last-child {
+    min-width: 150px !important;
+    width: 150px !important;
+    text-align: center !important;
+}
+
+/* Government Schemes page specific container overrides */
+.schemes-page .container,
+.schemes-page .container-fluid {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.schemes-page .main-content-area {
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    min-height: 100vh;
+}
+
+.schemes-page .row {
+    margin: 0 !important;
+    width: 100% !important;
+}
+
+.schemes-page .col-lg-12 {
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+/* Full-width table containers */
+.card .table-responsive {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    margin: 0 calc(-50vw + 50%) !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+}
+
+.card .card-body {
+    overflow-x: hidden !important;
+}
+
+/* Ensure tables extend to full screen width */
+.container .table-responsive,
+.container-fluid .table-responsive {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+}
+
+/* Override Bootstrap container padding for tables */
+.row .table-responsive {
+    margin-left: -15px !important;
+    margin-right: -15px !important;
+    width: calc(100% + 30px) !important;
+    max-width: calc(100% + 30px) !important;
+}
+
+/* Mobile responsive tables */
+@media (max-width: 768px) {
+    .table thead th,
+    .table tbody td {
+        padding: 12px 15px !important;
+        font-size: 0.9rem !important;
+    }
+
+    .table-responsive {
+        font-size: 0.8rem !important;
+    }
+
+    .table .btn {
+        padding: 0.4rem 0.8rem !important;
+        font-size: 0.8rem !important;
+    }
+}
+
+/* Remove any existing table styling that might conflict */
+.table-hover tbody tr:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+}
+
+.table-hover tbody tr:hover td {
+    background: transparent !important;
+    border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Floating icons styling for all pages */
+.floating-icons {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.icon-float {
+    position: absolute;
+    animation: float 6s ease-in-out infinite;
+    opacity: 0.6;
+}
+
+.icon-float:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.icon-float:nth-child(2) {
+    animation-delay: 1s;
+}
+
+.icon-float:nth-child(3) {
+    animation-delay: 2s;
+}
+
+.icon-float:nth-child(4) {
+    animation-delay: 3s;
+}
+
+.icon-float:nth-child(5) {
+    animation-delay: 4s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+        opacity: 0.6;
+    }
+    50% {
+        transform: translateY(-20px) rotate(5deg);
+        opacity: 0.8;
+    }
+}
+
+/* Transparent card styling for all pages */
+.card {
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: none !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+}
+
+.card-body {
+    background: transparent !important;
+    color: #ffffff !important;
+}
+
+.card-header {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2) !important;
+    color: #ffffff !important;
+}
+
+/* Form styling for all pages */
+.form-label {
+    color: #ffffff !important;
+    font-weight: 600;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.form-control, .form-select, select, input, textarea {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border: none !important;
+    color: #ffffff !important;
+    backdrop-filter: blur(5px) !important;
+}
+
+.form-control:focus, .form-select:focus, select:focus, input:focus, textarea:focus {
+    background: rgba(255, 255, 255, 0.15) !important;
+    border-color: rgba(255, 255, 255, 0.5) !important;
+    box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.25) !important;
+    color: #ffffff !important;
+}
+
+.form-control::placeholder, .form-select::placeholder {
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* Button styling for all pages */
+.btn {
+    background: rgba(255, 255, 255, 0.2) !important;
+    border: none !important;
+    color: #ffffff !important;
+    backdrop-filter: blur(5px) !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.btn:hover {
+    background: rgba(255, 255, 255, 0.3) !important;
+    border-color: rgba(255, 255, 255, 0.5) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3) !important;
+    color: #ffffff !important;
+}
+
+/* Alert styling for all pages */
+.alert {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border: none !important;
+    color: #ffffff !important;
+    backdrop-filter: blur(5px) !important;
+}
+
+/* Badge styling for all pages */
+.badge {
+    background: rgba(255, 255, 255, 0.2) !important;
+    color: #ffffff !important;
+    border: none !important;
+    backdrop-filter: blur(5px) !important;
+}
+
+/* Navigation styling for all pages */
+.nav-link {
+    color: rgba(255, 255, 255, 0.8) !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-radius: 8px;
+    margin: 5px 0;
+    padding: 12px 20px;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.2) !important;
+    transform: translateX(5px);
+}
+
+.nav-item.active .nav-link {
+    background: rgba(255, 255, 255, 0.2) !important;
+    color: #ffffff !important;
+    border-left: 3px solid rgba(255, 255, 255, 0.8);
+}
+
+/* Crop Page Specific Styles */
+.crop-page h2 {
+    color: #89AC46 !important;
+    text-shadow: 0 2px 4px rgba(137, 172, 70, 0.2);
+}
+
+.crop-page h5 {
+    color: #89AC46 !important;
+    font-weight: 600;
+}
+
+/* Ensure content is readable */
+.main-content {
+    background-color: rgba(255, 255, 255, 0.032); /* More transparent white */
+    border-radius: 10px;
+    padding: 25px;
+    margin: 20px 0;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(5px); /* Slight blur effect */
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Removed dark overlay for clean white background */
+
+/* Farmer Guide Styles - Updated for visibility */
+.farmer-guide {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    font-family: 'Poppins', sans-serif;
+}
+
+.farmer-message-container {
+    position: relative;
+    max-width: 300px;
+    background: rgba(255, 255, 255, 0.95); /* Light background for visibility */
+    padding: 20px 25px;
+    border-radius: 30px;
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.1),
+        0 5px 15px rgba(0, 0, 0, 0.07);
+    margin-bottom: 25px;
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+    transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* Speech bubble pointer - circular */
+.farmer-message-container::after {
+    content: '';
+    position: absolute;
+    bottom: -12px;
+    right: 30px;
+    width: 25px;
+    height: 25px;
+    background: rgba(255, 255, 255, 0.95); /* Light background for pointer */
+    transform: rotate(45deg) translateX(-50%);
+    transform-origin: top left;
+    border-radius: 50% 0 50% 0;
+    z-index: -1;
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.03);
+    clip-path: circle(50% at 50% 50%);
+}
+
+.farmer-guide.show .farmer-message-container {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.farmer-message {
+    color: #2c3e50; /* Dark text for visibility */
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 0;
+    font-weight: 400;
+    text-align: left;
+}
+
+.farmer-avatar {
+    width: 75px;
+    height: 75px;
+    background: linear-gradient(145deg, #43a047, #2e7d32);
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 34px;
+    box-shadow: 
+        0 15px 35px rgba(0, 0, 0, 0.2),
+        0 5px 15px rgba(0, 0, 0, 0.1),
+        inset 0 2px 1px rgba(255, 255, 255, 0.3),
+        inset 0 -2px 1px rgba(0, 0, 0, 0.1);
+    transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    z-index: 2;
+    transform-style: preserve-3d;
+    transform: perspective(500px) translateZ(0) rotate(0.01deg);
+    will-change: transform, box-shadow;
+    overflow: hidden;
+    animation: popIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards, 
+               wave 2.5s ease-in-out 1s infinite;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.farmer-avatar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9) 0%, transparent 70%);
+    border-radius: 50%;
+    opacity: 0.7;
+    transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform: translateZ(0.1px);
+    z-index: 1;
+}
+
+.farmer-avatar i {
+    position: relative;
+    z-index: 2;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    transform: translateZ(15px);
+    transition: transform 0.3s ease;
+}
+
+.farmer-avatar:hover i {
+    transform: translateZ(20px) scale(1.1);
+}
+
+.farmer-avatar:hover {
+    transform: perspective(500px) translateZ(25px) scale(1.1);
+    box-shadow: 
+        0 15px 35px rgba(0, 0, 0, 0.2),
+        0 10px 25px rgba(0, 0, 0, 0.15),
+        inset 0 2px 0 rgba(255, 255, 255, 0.4);
+    animation: bounce 0.8s ease-in-out;
+}
+
+.farmer-avatar:hover::before {
+    opacity: 0.8;
+    transform: scale(1.1);
+}
+
+@keyframes popIn {
+    0% { 
+        transform: perspective(500px) translateZ(0) scale(0); 
+        opacity: 0;
+    }
+    70% { 
+        transform: perspective(500px) translateZ(0) scale(1.1);
+        opacity: 1;
+    }
+    100% { 
+        transform: perspective(500px) translateZ(0) scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes bounce {
+    0%, 100% { 
+        transform: perspective(500px) translateZ(25px) scale(1.1); 
+    }
+    25% { 
+        transform: perspective(500px) translateZ(35px) scale(1.15); 
+    }
+    50% { 
+        transform: perspective(500px) translateZ(20px) scale(1.05); 
+    }
+    75% { 
+        transform: perspective(500px) translateZ(30px) scale(1.12); 
+    }
+}
+
+@keyframes wave {
+    0%, 100% { 
+        transform: rotate(0deg); 
+    }
+    10%, 30%, 50%, 70%, 90% { 
+        transform: rotate(-8deg); 
+    }
+    20%, 40%, 60%, 80% { 
+        transform: rotate(8deg); 
+    }
+}
+
+/* Initial load animation */
+@keyframes popIn {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    80% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Apply initial animation when the page loads */
+.farmer-avatar {
+    animation: popIn 0.6s ease-out forwards, wave 2.5s ease-in-out 0.6s infinite;
+}
+
+/* Logo */
+.logo-container {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: white;
+    font-weight: 700;
+    font-size: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.logo-icon {
+    background: linear-gradient(135deg, #81c784, #4caf50);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 12px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    color: white;
+}
+
+.logo-container:hover .logo-icon {
+    transform: rotate(15deg) scale(1.1);
+}
+
+.logo-text {
+    color: #2e7d32;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-shadow: none;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #e8f5e9 !important; /* Light green background */
+    box-shadow: 0 2px 4px rgba(0,0,0,.1);
+}
+
+.navbar-dark .navbar-nav .nav-link {
+    color: rgba(0, 0, 0, 0.8) !important;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover,
+.navbar-dark .navbar-nav .nav-link.active {
+    color: #2e7d32 !important;
+    font-weight: 600;
+}
+
+.navbar-toggler {
+    border-color: rgba(0,0,0,0.1);
+}
+
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%280, 0, 0, 0.8%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+.navbar .form-control,
+.navbar .form-select,
+.navbar select,
+.navbar input[type="text"],
+.navbar input[type="search"] {
+    background-color: rgba(255, 255, 255, 0.15) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff !important;
+}
+
+.navbar .form-control:focus,
+.navbar .form-select:focus,
+.navbar select:focus,
+.navbar input[type="text"]:focus,
+.navbar input[type="search"]:focus {
+    background-color: rgba(255, 255, 255, 0.25) !important;
+    border-color: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 0 0 0.25rem rgba(255, 255, 255, 0.1);
+}
+
+.navbar .btn-outline-light {
+    border-color: rgba(255, 255, 255, 0.3);
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.navbar .btn-outline-light:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Cards */
+.card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    margin-bottom: 2rem;
+    background-color: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    color: #333;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+.crop-page .card-header {
+    background: linear-gradient(135deg, rgba(137, 172, 70, 0.1), rgba(211, 230, 113, 0.05));
+    border-bottom: 1px solid rgba(137, 172, 70, 0.2);
+    font-weight: 600;
+    color: #89AC46;
+    backdrop-filter: blur(8px);
+    padding: 1rem 1.25rem;
+}
+
+/* Forms - Simple Text Style (No Table Look) */
+.form-control, 
+.form-select, 
+select, 
+input[type="text"], 
+input[type="number"], 
+input[type="email"], 
+input[type="password"],
+textarea,
+.form-select-sm,
+.form-control-sm,
+select.form-control,
+input.form-control,
+textarea.form-control {
+    border-radius: 0;
+    padding: 8px 4px;
+    border: none;
+    border-bottom: 1px solid #ddd;
+    background: transparent !important;
+    color: #333 !important;
+    font-weight: 400;
+    font-size: 1rem;
+    transition: border-bottom-color 0.2s ease;
+    box-shadow: none;
+}
+
+/* Focus states - Subtle underline */
+.form-control:focus, .form-select:focus, select:focus, input:focus, textarea:focus {
+    background: transparent !important;
+    border-bottom-color: #999;
+    box-shadow: none;
+    color: #333 !important;
+    outline: none;
+}
+
+/* Form validation states with pink accent */
+.form-control.is-invalid {
+    border-color: #FF8989 !important;
+    box-shadow: 0 0 0 0.25rem rgba(255, 137, 137, 0.25) !important;
+}
+
+.form-control.is-invalid:focus {
+    border-color: #FF8989 !important;
+    box-shadow: 0 0 0 0.25rem rgba(255, 137, 137, 0.25) !important;
+}
+
+.invalid-feedback {
+    color: #FF8989 !important;
+    font-weight: 500;
+}
+
+/* Remove default dropdown arrow and add custom one */
+select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23333' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 16px 12px;
+    padding-right: 2.5rem;
+}
+
+/* Pesticide Recommendation Cards */
+.pesticide-card {
+    background-color: rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    margin-bottom: 1.5rem;
+    transition: all 0.3s ease;
+    color: #ffffff;
+    overflow: hidden;
+}
+
+.pesticide-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.pesticide-card .card-header {
+    background-color: rgba(0, 0, 0, 0.15);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 1rem 1.25rem;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.pesticide-card .card-body {
+    padding: 1.5rem;
+    color: #f0f0f0;
+}
+
+.pesticide-card .alert {
+    background-color: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    color: #ffffff;
+}
+
+.pesticide-card .bg-light {
+    background-color: rgba(0, 0, 0, 0.15) !important;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.pesticide-card h5, 
+.pesticide-card h6 {
+    color: #ffffff;
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.pesticide-card .badge {
+    font-weight: 500;
+    padding: 0.4em 0.8em;
+    background-color: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Make the card footer semi-transparent */
+.card-footer.bg-light {
+    background-color: rgba(248, 249, 250, 0.7) !important;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* Improve form text visibility */
+.form-text {
+    color: rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Form labels and text - Clean Dark Text */
+.form-label,
+.form-text,
+.form-check-label {
+    color: #2c3e50 !important;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.3px;
+    text-shadow: none;
+    transition: all 0.3s ease;
+    margin-bottom: 8px;
+}
+
+.form-text {
+    font-weight: 400;
+    font-size: 0.85rem;
+    color: #555 !important;
+}
+
+/* Placeholder text */
+.form-control::placeholder,
+.form-select::placeholder,
+select::placeholder,
+input::placeholder,
+textarea::placeholder {
+    color: rgba(137, 172, 70, 0.6) !important;
+    opacity: 1;
+    font-weight: 400;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #89AC46;
+    background-color: rgba(248, 237, 140, 0.1);
+    box-shadow: 0 0 0 0.25rem rgba(137, 172, 70, 0.25);
+    color: #2c3e50;
+}
+
+/* Style for form labels */
+.form-label {
+    color: #ffffff !important;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
+}
+
+/* Buttons - Modern 3D Style */
+.btn {
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: none;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.2);
+    transition: left 0.5s ease;
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #89AC46, #D3E671);
+    box-shadow: 0 6px 25px rgba(137, 172, 70, 0.4);
+    color: #2c3e50 !important;
+}
+
+.btn-success:hover {
+    background: linear-gradient(135deg, #6b8c36, #b8c961);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 10px 35px rgba(137, 172, 70, 0.5);
+    color: #2c3e50 !important;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    box-shadow: 0 6px 25px rgba(118, 75, 162, 0.4);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #5568d3, #6a3f92);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 10px 35px rgba(118, 75, 162, 0.5);
+}
+
+.btn-warning {
+    background: linear-gradient(135deg, #f093fb, #f5576c);
+    color: white;
+    box-shadow: 0 6px 25px rgba(245, 87, 108, 0.4);
+}
+
+.btn-warning:hover {
+    background: linear-gradient(135deg, #e07eeb, #e4465c);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 10px 35px rgba(245, 87, 108, 0.5);
+    color: white;
+}
+
+.btn:active {
+    transform: translateY(-1px) scale(0.98);
+}
+
+/* Outline buttons */
+.btn-outline-light {
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    background: transparent;
+    color: #fff;
+}
+
+.btn-outline-light:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Crop page small font sizes */
+.crop-page {
+    font-size: 0.875rem !important;
+}
+
+.crop-page h2 {
+    font-size: 1.75rem !important;
+}
+
+.crop-page h5 {
+    font-size: 1.1rem !important;
+}
+
+.crop-page .form-label {
+    font-size: 0.8rem !important;
+}
+
+.crop-page .form-control,
+.crop-page .form-select {
+    font-size: 0.8rem !important;
+    padding: 8px 12px !important;
+}
+
+.crop-page .btn {
+    font-size: 0.8rem !important;
+    padding: 10px 20px !important;
+}
+
+.crop-page .btn-lg {
+    font-size: 0.85rem !important;
+    padding: 12px 24px !important;
+}
+
+.crop-page #cropResult {
+    font-size: 0.9rem !important;
+    color: #000000 !important;
+}
+
+/* Disease Detection Results Card */
+.disease-result-card {
+    background: rgba(255, 255, 255, 0.95) !important;
+    border: 1px solid rgba(0, 0, 0, 0.1) !important;
+    border-radius: 12px;
+    margin: 20px 0;
+    padding: 25px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.disease-result-card .disease-name {
+    color: #28a745 !important;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    text-transform: capitalize;
+}
+
+.disease-result-card .scientific-name {
+    color: #6c757d !important;
+    font-style: italic;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.disease-result-card .confidence-badge {
+    display: inline-block;
+    background: rgba(40, 167, 69, 0.15) !important;
+    color: #218838 !important;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    border: 1px solid rgba(40, 167, 69, 0.3);
+}
+
+.disease-result-card .disease-description {
+    color: #495057 !important;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    font-size: 1rem;
+}
+
+.disease-result-card .result-header {
+    color: #343a40 !important;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid rgba(40, 167, 69, 0.2);
+}
+
+/* Responsive adjustments for disease result */
+@media (max-width: 768px) {
+    .disease-result-card {
+        padding: 20px 15px;
+        margin: 15px 0;
+    }
+    
+    .disease-result-card .disease-name {
+        font-size: 1.4rem;
+    }
+    
+    .disease-result-card .scientific-name {
+        font-size: 1rem;
+    }
+    
+    .disease-result-card .confidence-badge {
+        font-size: 0.85rem;
+        padding: 5px 12px;
+    }
+}
+
+/* Tooltip styles for input fields */
+.input-tooltip {
+    position: relative;
+    display: inline-block;
+    cursor: help;
+}
+
+.input-tooltip .tooltip-text {
+    visibility: hidden;
+    width: 280px;
+    background: linear-gradient(135deg, rgba(40, 167, 69, 0.95), rgba(72, 187, 120, 0.95));
+    color: #ffffff !important;
+    text-align: left;
+    border-radius: 8px;
+    padding: 12px 15px;
+    position: absolute;
+    z-index: 1000;
+    bottom: 125%;
+    left: 50%;
+    margin-left: -140px;
+    opacity: 0;
+    transition: opacity 0.3s, visibility 0.3s;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    font-size: 0.85rem;
+    line-height: 1.5;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.input-tooltip .tooltip-text::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: rgba(40, 167, 69, 0.95) transparent transparent transparent;
+}
+
+.input-tooltip:hover .tooltip-text {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* Tooltip icon */
+.tooltip-icon {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    background: rgba(40, 167, 69, 0.2);
+    color: #28a745 !important;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 16px;
+    font-size: 10px;
+    margin-left: 8px;
+    cursor: help;
+    border: 1px solid rgba(40, 167, 69, 0.3);
+    transition: all 0.3s ease;
+}
+
+.tooltip-icon:hover {
+    background: rgba(40, 167, 69, 0.3);
+    transform: scale(1.1);
+}
+
+/* Enhanced input field styles with tooltip */
+.form-label-with-tooltip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.form-label-with-tooltip .label-text {
+    flex: 1;
+}
+
+/* Farmer guide section enhanced */
+.farmer-guide-section {
+    background: linear-gradient(135deg, rgba(40, 167, 69, 0.05), rgba(72, 187, 120, 0.03));
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 25px;
+    border: 1px solid rgba(40, 167, 69, 0.1);
+}
+
+.farmer-guide-section .guide-icon {
+    font-size: 2rem;
+    color: #28a745;
+    margin-bottom: 10px;
+}
+
+.farmer-guide-section .guide-title {
+    color: #28a745 !important;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.farmer-guide-section .guide-description {
+    color: #495057 !important;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.farmer-guide-section .guide-examples {
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 8px;
+    padding: 12px 15px;
+    border: 1px solid rgba(40, 167, 69, 0.2);
+}
+
+.farmer-guide-section .example-title {
+    color: #28a745 !important;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+}
+
+.farmer-guide-section .example-item {
+    color: #495057 !important;
+    font-size: 0.85rem;
+    margin: 5px 0;
+    padding-left: 15px;
+    position: relative;
+}
+
+.farmer-guide-section .example-item::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: #28a745;
+}
+
+/* Farmer Guide Widget Styles */
+.farmer-guide {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1050;
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    max-width: 350px;
+    transition: all 0.3s ease;
+}
+
+.farmer-message-container {
+    background: linear-gradient(135deg, rgba(40, 167, 69, 0.95), rgba(72, 187, 120, 0.95));
+    color: #ffffff !important;
+    padding: 15px 20px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+    min-width: 250px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.farmer-message-container.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.farmer-avatar {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #28a745, #48bb78);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white !important;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+    transition: all 0.3s ease;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    flex-shrink: 0;
+}
+
+.farmer-avatar:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 16px rgba(40, 167, 69, 0.4);
+}
+
+.farmer-guide.show .farmer-message-container {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Enhanced message styling */
+.farmer-message {
+    margin: 0;
+    font-weight: 500;
+}
+
+.farmer-message strong {
+    color: #ffffff !important;
+    font-weight: 600;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .farmer-guide {
+        bottom: 10px;
+        right: 10px;
+        max-width: 280px;
+    }
+    
+    .farmer-message-container {
+        font-size: 0.85rem;
+        padding: 12px 15px;
+        min-width: 200px;
+    }
+    
+    .farmer-avatar {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+    }
+}
+
+/* Crop Profitability Page - Black text for all form labels and text */
+.crop-profitability-page .form-label,
+.crop-profitability-page label,
+.crop-profitability-page .form-text,
+.crop-profitability-page .card-body h1,
+.crop-profitability-page .card-body p,
+.crop-profitability-page .card-body div {
+    color: #000000 !important;
+}
+
+/* Specific targeting for profitability form elements */
+#profitabilityForm .form-label,
+#profitabilityForm label,
+#profitabilityForm .form-text,
+#profitabilityForm .card-body > h1,
+#profitabilityForm .card-body > p,
+#profitabilityForm .card-body > div {
+    color: #000000 !important;
+}
+
+/* Ensure all text in profitability card is black */
+.crop-profitability-page .card,
+.crop-profitability-page .card-body,
+.crop-profitability-page .card * {
+    color: #000000 !important;
+}
+
+/* Crop Profitability Results Card - Targeting actual generated HTML */
+#profitabilityResult .card {
+    background: rgba(255, 255, 255, 0.95) !important;
+    border: 1px solid rgba(0, 0, 0, 0.1) !important;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+#profitabilityResult .card-header {
+    background: linear-gradient(135deg, rgba(40, 167, 69, 0.95), rgba(72, 187, 120, 0.95)) !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1) !important;
+    border-radius: 12px 12px 0 0 !important;
+}
+
+#profitabilityResult .card-header h4 {
+    color: #ffffff !important;
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+#profitabilityResult .card-body {
+    background: rgba(255, 255, 255, 0.95) !important;
+    color: #000000 !important;
+    padding: 25px !important;
+}
+
+#profitabilityResult .card-body *,
+#profitabilityResult .card-body span,
+#profitabilityResult .card-body div,
+#profitabilityResult .card-body p,
+#profitabilityResult .card-body strong {
+    color: #000000 !important;
+}
+
+#profitabilityResult .bg-light {
+    background: rgba(248, 249, 250, 0.8) !important;
+    border: 1px solid rgba(0, 0, 0, 0.05) !important;
+    border-radius: 8px !important;
+}
+
+#profitabilityResult .bg-light * {
+    color: #000000 !important;
+}
+
+#profitabilityResult h5 {
+    color: #28a745 !important;
+    font-weight: 600;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+}
+
+#profitabilityResult .text-success,
+#profitabilityResult .text-info,
+#profitabilityResult .text-warning,
+#profitabilityResult .text-danger {
+    font-weight: 600;
+    color: #000000 !important;
+}
+
+#profitabilityResult .fw-bold {
+    color: #28a745 !important;
+    font-weight: 700;
+}
+
+#profitabilityResult .d-flex span,
+#profitabilityResult .d-flex div {
+    color: #000000 !important;
+}
+
+#profitabilityResult .progress {
+    background: rgba(0, 0, 0, 0.05) !important;
+    border-radius: 5px;
+    height: 12px !important;
+}
+
+#profitabilityResult .progress-bar {
+    border-radius: 5px;
+}
+
+#profitabilityResult .alert-success {
+    background: linear-gradient(135deg, rgba(40, 167, 69, 0.15), rgba(72, 187, 120, 0.1)) !important;
+    border: 1px solid rgba(40, 167, 69, 0.3) !important;
+    color: #000000 !important;
+    border-radius: 8px;
+}
+
+#profitabilityResult .alert-danger {
+    background: linear-gradient(135deg, rgba(220, 53, 69, 0.15), rgba(255, 0, 0, 0.1)) !important;
+    border: 1px solid rgba(220, 53, 69, 0.3) !important;
+    color: #000000 !important;
+    border-radius: 8px;
+}
+
+#profitabilityResult .text-muted {
+    color: #343a40 !important;
+    font-weight: 600;
+}
+
+#profitabilityResult .table {
+    background: rgba(255, 255, 255, 0.9) !important;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+#profitabilityResult .table th,
+#profitabilityResult .table td {
+    color: #000000 !important;
+    border-color: rgba(0, 0, 0, 0.05) !important;
+    padding: 12px 15px;
+}
+
+#profitabilityResult .table th {
+    background: rgba(248, 249, 250, 0.8) !important;
+    font-weight: 600;
+    color: #343a40 !important;
+}
+
+#profitabilityResult .table td:last-child {
+    color: #28a745 !important;
+    font-weight: 600;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    #profitabilityResult .card-body {
+        padding: 20px 15px !important;
+    }
+    
+    #profitabilityResult .card-header h4 {
+        font-size: 1.3rem;
+    }
+    
+    #profitabilityResult h5 {
+        font-size: 1.1rem;
+    }
+}
+
+/* Irrigation Page - White text for form labels and sections */
+.irrigation-guidance-page .form-label,
+.irrigation-guidance-page label,
+.irrigation-guidance-page h5,
+.irrigation-guidance-page h6,
+.irrigation-guidance-page .form-text,
+.irrigation-guidance-page .section-title {
+    color: #ffffff !important;
+}
+
+/* Specific targeting for irrigation form elements */
+#irrigationForm .form-label,
+#irrigationForm label,
+#irrigationForm h5,
+#irrigationForm h6,
+#irrigationForm .form-text,
+#irrigationForm .section-title {
+    color: #ffffff !important;
+}
+
+/* White text for Crop Type section */
+.irrigation-crop-type-section .form-label,
+.irrigation-crop-type-section label,
+.irrigation-crop-type-section h5,
+.irrigation-crop-type-section h6 {
+    color: #ffffff !important;
+}
+
+/* White text for Soil Type section */
+.irrigation-soil-type-section .form-label,
+.irrigation-soil-type-section label,
+.irrigation-soil-type-section h5,
+.irrigation-soil-type-section h6 {
+    color: #ffffff !important;
+}
+
+/* White text for Temperature section */
+.irrigation-temperature-section .form-label,
+.irrigation-temperature-section label,
+.irrigation-temperature-section h5,
+.irrigation-temperature-section h6 {
+    color: #ffffff !important;
+}
+
+/* White text for Humidity section */
+.irrigation-humidity-section .form-label,
+.irrigation-humidity-section label,
+.irrigation-humidity-section h5,
+.irrigation-humidity-section h6 {
+    color: #ffffff !important;
+}
+
+/* White text for all option elements in selects */
+.irrigation-guidance-page option {
+    color: #000000 !important; /* Keep options readable with black text */
+}
+
+/* White text for helper text and descriptions */
+.irrigation-guidance-page .help-text,
+.irrigation-guidance-page .optional-text,
+.irrigation-guidance-page .text-muted {
+    color: #ffffff !important;
+    opacity: 0.8;
+}
+
+/* Pesticide Page - White text for form labels and sections */
+.pesticide-suggestion-page .form-label,
+.pesticide-suggestion-page label,
+.pesticide-suggestion-page h5,
+.pesticide-suggestion-page h6,
+.pesticide-suggestion-page .form-text,
+.pesticide-suggestion-page .section-title {
+    color: #ffffff !important;
+}
+
+/* Specific targeting for pesticide form elements */
+#pesticideForm .form-label,
+#pesticideForm label,
+#pesticideForm h5,
+#pesticideForm h6,
+#pesticideForm .form-text,
+#pesticideForm .section-title {
+    color: #ffffff !important;
+}
+
+/* White text for Crop Name section */
+.crop-name-section .form-label,
+.crop-name-section label,
+.crop-name-section h5,
+.crop-name-section h6 {
+    color: #ffffff !important;
+}
+
+/* White text for Soil Type section */
+.soil-type-section .form-label,
+.soil-type-section label,
+.soil-type-section h5,
+.soil-type-section h6 {
+    color: #ffffff !important;
+}
+
+/* White text for Pest Type section */
+.pest-type-section .form-label,
+.pest-type-section label,
+.pest-type-section h5,
+.pest-type-section h6 {
+    color: #ffffff !important;
+}
+
+/* White text for Infestation Severity section */
+.severity-section .form-label,
+.severity-section label,
+.severity-section h5,
+.severity-section h6 {
+    color: #ffffff !important;
+}
+
+/* White text for helper text and descriptions */
+.pesticide-suggestion-page .help-text,
+.pesticide-suggestion-page .optional-text,
+.pesticide-suggestion-page .text-muted {
+    color: #ffffff !important;
+    opacity: 0.8;
+}
+
+/* White text for all option elements in selects */
+.pesticide-suggestion-page option {
+    color: #000000 !important; /* Keep options readable with black text */
+}
+
+/* White text for Crop Name section */
+.crop-recommendation-page .form-label,
+.crop-recommendation-page label,
+.crop-recommendation-page h5,
+.crop-recommendation-page h6,
+.crop-recommendation-page .section-title,
+.crop-recommendation-page .form-text {
+    color: #ffffff !important;
+}
+
+/* Specific targeting for crop recommendation form elements */
+#cropForm .form-label,
+#cropForm label,
+#cropForm h5,
+#cropForm h6,
+#cropForm .section-title,
+#cropForm .form-text {
+    color: #ffffff !important;
+}
+
+/* White text for Soil Parameters section */
+.soil-parameters-section .form-label,
+.soil-parameters-section label,
+.soil-parameters-section h5,
+.soil-parameters-section h6 {
+    color: #ffffff !important;
+}
+
+/* White text for Weather Parameters section */
+.weather-parameters-section .form-label,
+.weather-parameters-section label,
+.weather-parameters-section h5,
+.weather-parameters-section h6 {
+    color: #ffffff !important;
+}
+
+/* White text for Crop Type section */
+.crop-type-section .form-label,
+.crop-type-section label,
+.crop-type-section h5,
+.crop-type-section h6 {
+    color: #ffffff !important;
+}
+
+/* White text for all option elements in selects */
+.crop-recommendation-page option {
+    color: #000000 !important; /* Keep options readable with black text */
+}
+
+/* White text for Optional indicators */
+.crop-recommendation-page .optional-text,
+.crop-recommendation-page .text-muted {
+    color: #ffffff !important;
+    opacity: 0.8;
+}
+
+/* Recommendation cards styling */
+.recommendation-card {
+    background: rgba(255, 255, 255, 0.95) !important;
+    border: 1px solid rgba(0, 0, 0, 0.1) !important;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    padding: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.recommendation-card h4,
+.recommendation-card h5,
+.recommendation-card p,
+.recommendation-card .badge {
+    color: #000000 !important;
+}
+
+.recommendation-card .badge {
+    background-color: rgba(0, 0, 0, 0.1) !important;
+    color: #000000 !important;
+    font-weight: 600;
+}
+
+.parameters-table {
+    width: 100%;
+    margin-top: 10px;
+    background: rgba(255, 255, 255, 0.9) !important;
+    border: 1px solid rgba(0, 0, 0, 0.1) !important;
+    border-radius: 6px;
+}
+
+.parameters-table th,
+.parameters-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    color: #000000 !important;
+    text-align: left;
+}
+
+.parameters-table th {
+    font-weight: 600;
+    background: rgba(0, 0, 0, 0.03) !important;
+}
+
+.crop-page #cropResult h3,
+.crop-page #cropResult h4,
+.crop-page #cropResult h5,
+.crop-page #cropResult h6 {
+    font-size: 1rem !important;
+}
+
+.crop-page .alert {
+    font-size: 0.75rem !important;
+}
+
+/* Enhanced result area with table-like styling */
+#cropResult,
+#cropResult * {
+    color: #000000 !important;
+}
+
+#cropResult {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.8)) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(0, 0, 0, 0.1) !important;
+    border: 3px solid rgba(96, 231, 69, 0.4) !important;
+    border-radius: 15px;
+    padding: 30px;
+    margin: 25px 0;
+    border-left: 5px solid rgba(96, 231, 69, 0.8) !important;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 8px 25px rgba(147, 233, 80, 0.3) !important;
+    color: #2c3e50;
+}
+
+/* Compact title section */
+.crop-page h2.text-center {
+    background: linear-gradient(135deg, rgba(147, 233, 80, 0.786), rgba(248, 237, 140, 0.08));
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    border-bottom: 2px solid rgba(96, 231, 69, 0.847);
+    display: inline-block;
+    width: 100%;
+}
+
+/* Crop page card with green accent background */
+.crop-page .card {
+    background: linear-gradient(135deg, rgba(147, 233, 80, 0.08), rgba(248, 237, 140, 0.12)) !important;
+    border: 1px solid rgba(96, 231, 69, 0.2) !important;
+    box-shadow: 0 4px 15px rgba(96, 231, 69, 0.15);
+}
+
+/* Crop page form sections with table-like backgrounds */
+.crop-page .col-md-6 {
+    background: linear-gradient(135deg, rgba(147, 233, 80, 0.15), rgba(248, 237, 140, 0.12));
+    border: 2px solid rgba(96, 231, 69, 0.3);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 15px rgba(147, 233, 80, 0.2);
+}
+
+/* Compact form inputs */
+.crop-page .form-control,
+.crop-page .form-select,
+.crop-page option {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(248, 237, 140, 0.1)) !important;
+    border: 1px solid rgba(96, 231, 69, 0.3) !important;
+    border-radius: 6px;
+    color: #000000 !important;
+    padding: 6px 10px !important;
+    transition: all 0.3s ease;
+    font-size: 0.8rem !important;
+}
+
+.crop-page .form-control:focus,
+.crop-page .form-select:focus,
+.crop-page option:focus {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(147, 233, 80, 0.1)) !important;
+    border-color: rgba(96, 231, 69, 0.6) !important;
+    box-shadow: 0 0 0 0.2rem rgba(96, 231, 69, 0.25) !important;
+    transform: scale(1.01);
+}
+
+/* Additional small font elements */
+.crop-page p,
+.crop-page span,
+.crop-page div,
+.crop-page label,
+.crop-page input,
+.crop-page select,
+.crop-page textarea {
+    font-size: 0.8rem !important;
+}
+
+.crop-page .badge {
+    font-size: 0.7rem !important;
+    padding: 0.3em 0.6em !important;
+}
+
+.crop-page .text-muted {
+    font-size: 0.75rem !important;
+}
+
+.crop-page .card-title {
+    font-size: 1rem !important;
+}
+
+.crop-page .card-text {
+    font-size: 0.8rem !important;
+}
+
+/* Compact section headers */
+.crop-page h5 {
+    background: linear-gradient(135deg, rgba(96, 231, 69, 0.3), rgba(147, 233, 80, 0.2));
+    color: #000000 !important;
+    padding: 6px 12px;
+    font-weight: 600;
+    border-radius: 15px;
+    font-weight: 700;
+    border: 1px solid rgba(96, 231, 69, 0.4);
+    display: inline-block;
+    margin-bottom: 10px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(96, 231, 69, 0.2);
+    font-size: 1.1rem !important;
+}
+
+/* Compact row container */
+.crop-page .row {
+    background: linear-gradient(135deg, rgba(147, 233, 80, 0.08), rgba(248, 237, 140, 0.1));
+    border-radius: 10px;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid rgba(96, 231, 69, 0.2);
+    box-shadow: 0 1px 6px rgba(147, 233, 80, 0.1);
+}
+
+/* Update success button to match green theme */
+.crop-page .btn-success {
+    background: linear-gradient(135deg, rgba(96, 231, 69, 0.9), rgba(147, 233, 80, 0.8)) !important;
+    border-color: rgba(96, 231, 69, 0.6) !important;
+    color: #2c3e50 !important;
+    font-weight: 700;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.3);
+}
+
+.crop-page .btn-success:hover {
+    background: linear-gradient(135deg, rgba(96, 231, 69, 1), rgba(147, 233, 80, 0.9)) !important;
+    border-color: rgba(96, 231, 69, 0.8) !important;
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(96, 231, 69, 0.4) !important;
+    color: #2c3e50 !important;
+}
+
+/* Crop page main container with green accent */
+.crop-page .container {
+    background: linear-gradient(135deg, rgba(147, 233, 80, 0.05), rgba(248, 237, 140, 0.08));
+    padding: 12px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(147, 233, 80, 0.15);
+    border: 1px solid rgba(96, 231, 69, 0.2);
+}
+
+/* Compact result area */
+#cropResult {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.8)) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(0, 0, 0, 0.1) !important;
+    border: 2px solid rgba(96, 231, 69, 0.4) !important;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 15px 0;
+    border-left: 4px solid rgba(96, 231, 69, 0.8) !important;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 4px 15px rgba(147, 233, 80, 0.3) !important;
+    color: #33495e;
+}
+
+/* Alert boxes */
+.alert {
+background: linear-gradient(135deg, rgba(248, 237, 140, 0.1), rgba(211, 230, 113, 0.05));
+border: 1px solid rgba(137, 172, 70, 0.2);
+color: #2c3e50;
+border-left: 4px solid #89AC46;
+}
+
+.alert-info {
+background: linear-gradient(135deg, rgba(211, 230, 113, 0.15), rgba(248, 237, 140, 0.1)) !important;
+border-left: 4px solid #D3E671;
+color: #2c3e50 !important;
+border-color: rgba(137, 172, 70, 0.3);
+}
+
+.alert-success {
+    background: linear-gradient(135deg, rgba(137, 172, 70, 0.15), rgba(211, 230, 113, 0.1)) !important;
+    border-left: 4px solid #89AC46;
+    color: #2c3e50 !important;
+    border-color: rgba(137, 172, 70, 0.3);
+}
+
+/* Pesticide specific styles */
+.pesticide-card {
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    margin-bottom: 15px;
+    overflow: hidden;
+    background-color: rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(8px);
+}
+
+/* Safety Guidelines Panel */
+#safetyGuidelines {
+    background-color: rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.56);
+    border-radius: 8px;
+    padding: 20px;
+    margin: 15px 0;
+}
+
+/* Irrigation Recommendations Panel */
+#irrigationRecommendations {
+    color: #ffffff !important;
+    background-color: rgba(0, 0, 0, 0);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgb(255, 255, 255);
+    border-radius: 8px;
+    padding: 20px;
+    margin: 15px 0;
+}
+
+/* Crop Soil Advice Panel */
+#cropSoilAdvice {
+    background-color: rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0);
+    border-radius: 8px;
+    padding: 20px;
+    margin: 15px 0;
+}
+
+.pesticide-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.pesticide-card .card-body {
+    padding: 1rem 1.25rem;
+}
+
+.pesticide-card h6 {
+    color: #d0dbe7;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.pesticide-card .text-muted {
+    font-size: 0.85rem;
+    color: #e2e8ede5 !important;
+}
+
+/* Safety guidelines */
+.safety-guideline {
+    background-color: #f8f9fa00;
+    border-radius: 8px;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    color: #ffffff !important;
+}
+
+.safety-guideline h6 {
+    color: #ffffff !important;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+}
+
+.safety-guideline h6 i {
+    margin-right: 0.5rem;
+    color: #3498db;
+}
+
+.safety-guideline p {
+    margin-bottom: 0.75rem;
+    color: #ffffff !important;
+}
+
+/* Alert customizations */
+.alert-warning {
+    background-color: #fff8e600;
+    border-color: #ffeeba;
+    color: #ffffff;
+}
+
+.alert-light {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff !important;
+}
+
+/* Safety guidelines specific styling */
+.alert-light h6,
+.alert-light ul,
+.alert-light li,
+.alert-light p {
+    color: #ffffff !important;
+}
+
+.alert-light .text-primary {
+    color: #4da6ff !important;
+}
+
+/* Warning badges with dark red accent */
+.badge-warning {
+    background: linear-gradient(135deg, rgba(191, 9, 47, 0.8), rgba(22, 71, 106, 0.6)) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(191, 9, 47, 0.4);
+}
+
+.badge-danger {
+    background: linear-gradient(135deg, rgba(191, 9, 47, 0.8), rgba(22, 71, 106, 0.6)) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(191, 9, 47, 0.4);
+}
+
+.farmer-avatar {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    background: url('/static/images/farmer.jpg') no-repeat center center;
+    background-size: cover;
+    border-radius: 50%;
+    border: 4px solid rgba(191, 9, 47, 0.8);
+    box-shadow: 0 5px 20px rgba(19, 36, 64, 0.4);
+    z-index: 10001;
+    animation: bounce 2s infinite ease-in-out;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.step:hover .step-number {
+    transform: scale(1.1);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.feature-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: none;
+    overflow: hidden;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2) !important;
+}
+
+.feature-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    transition: transform 0.3s ease;
+}
+
+.feature-card:hover .feature-icon {
+    transform: scale(1.1);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .pesticide-card {
+        margin-bottom: 15px;
+        padding: 15px;
+    }
+    
+    .pesticide-card .card-body {
+        padding: 1rem;
+    }
+    
+    .safety-guideline {
+        padding: 1rem;
+    }
+}
+
+/* Irrigation specific styles */
+.irrigation-details .card {
+    border: none;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    transition: transform 0.2s;
+}
+
+.irrigation-details .card:hover {
+    transform: translateY(-3px);
+}
+
+.irrigation-details .card-body {
+    padding: 1.25rem;
+}
+
+.irrigation-details .display-6 {
+    font-size: 2rem;
+    font-weight: 600;
+    margin: 0.5rem 0;
+}
+
+.irrigation-details h6 {
+    color: #e4e7eb;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.irrigation-details .text-muted {
+    font-size: 0.85rem;
+}
+
+.irrigation-details .fa-tint,
+.irrigation-details .fa-calendar-alt {
+    color: #17a2b8;
+    margin-right: 0.5rem;
+}
+
+.result-title {
+    color: #89AC46;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+/* Farmer Guide Styles - Clean and visible */
+
+/* Highlight guided fields with dark red accent */
+.guided-field:hover {
+    box-shadow: 0 0 0 2px rgba(191, 9, 47, 0.5);
+    border-color: rgba(22, 71, 106, 0.3);
+}
+
+/* Footer */
+footer {
+    margin-top: 50px;
+    padding: 20px 0;
+    background-color: #343a40;
+}
+
+.crop-page .result-title {
+    color: #89AC46;
+    font-weight: 600;
+    margin-bottom: 15px;
+    font-size: 1rem !important;
+}
+
+/* Compact card body */
+.crop-page .card-body {
+    padding: 12px !important;
+}
+
+/* Mobile responsive compact styles */
+@media (max-width: 768px) {
+    .crop-page .container {
+        padding: 8px;
+        margin: 5px;
+    }
+
+    .crop-page .card {
+        padding: 10px;
+    }
+
+    .crop-page .col-md-6 {
+        padding: 8px;
+        margin-bottom: 6px;
+    }
+
+    .crop-page .mb-3 {
+        padding: 6px;
+        margin-bottom: 6px !important;
+    }
+
+    .crop-page .form-control,
+    .crop-page .form-select {
+        padding: 4px 8px !important;
+        font-size: 0.75rem !important;
+    }
+
+    .crop-page .btn-section {
+        padding: 8px;
+        margin: 8px 0;
+    }
+
+    .crop-page h5 {
+        padding: 4px 8px;
+        margin-bottom: 8px;
+        font-size: 1rem !important;
+    }
+
+    .crop-page .form-label {
+        padding: 3px 8px;
+        margin-bottom: 4px;
+        font-size: 0.75rem !important;
+    }
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+}
+
+/* Loading Spinner */
+.spinner-border {
+    width: 2rem;
+    height: 2rem;
+    margin: 0 auto;
+    display: block;
+}
+
+/* Section Headers */
+section {
+    padding: 2rem 0;
+    border-bottom: 1px solid #eee;
+}
+
+section:last-child {
+    border-bottom: none;
+}
+
+/* Form Labels */
+.form-label {
+    font-weight: 500;
+    color: #89AC46;
+}
+
+/* Alert Messages */
+.alert {
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.alert-success {
+    background: linear-gradient(135deg, rgba(137, 172, 70, 0.15), rgba(211, 230, 113, 0.1)) !important;
+    border-color: rgba(137, 172, 70, 0.3);
+    color: #2c3e50 !important;
+}
+
+.alert-warning {
+    background: linear-gradient(135deg, rgba(191, 9, 47, 0.15), rgba(59, 151, 151, 0.1)) !important;
+    border-left: 4px solid rgba(191, 9, 47, 0.8);
+    color: #132440 !important;
+    border-color: rgba(22, 71, 106, 0.3);
+}
+
+.alert-danger {
+    background: linear-gradient(135deg, rgba(191, 9, 47, 0.15), rgba(59, 151, 151, 0.1)) !important;
+    border-left: 4px solid rgba(191, 9, 47, 0.8);
+    border-color: rgba(22, 71, 106, 0.3);
+    color: #132440 !important;
+}
